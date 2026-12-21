@@ -5,3 +5,5 @@ Crie apps/web com a skill oficial anguar-new-app. Angular 22, standalone, signal
 Crie docker-compose.yml na raiz subindo Postgres com pgvector, a API e o Web, usando turbo prune --docker nos Dockerfiles para build eficiente em monorepo. O Postgres do compose é efêmero, só pra desenvolvimento - nunca é o Cloud SQL
 
 Crie .github/workflows/deploy.yml. Um job test que builda, testa e faz lint em todo PR. Um job deploy, que só roda em push pra main e só depois do test passar, autenticado via a Workload Identity Federation que já existe no GCP - sem chave de service account. Ele builda e sobe a imagem Docker da API pro Artifact Registry, faz deploy no Cloud Run com acesso ao Cloud SQL e ao secret database-url, builda o Angular e publica no Firebase Hosting
+
+O Cloud Run está privado. Para este endpoint (/api/heath, sem custo de LLM ainda) ficar acessível publicamente, rpeciso liberar allUsers com rules/run.invoker. Antes de rodar, confirme comigo que entendo que isso expõe o serviço para internet inteira.
