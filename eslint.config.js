@@ -4,7 +4,7 @@ import prettier from 'eslint-config-prettier';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/.turbo/**', '**/node_modules/**'] },
+  { ignores: ['**/dist/**', '**/.turbo/**', '**/node_modules/**', '**/documentos-pos/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   { languageOptions: { globals: globals.node } },

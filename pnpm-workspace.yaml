@@ -1,6 +1,7 @@
 packages:
   - 'apps/*'
   - 'packages/*'
+  - '!documentos-pos/*'
 allowBuilds:
   esbuild: true
   '@parcel/watcher': true
