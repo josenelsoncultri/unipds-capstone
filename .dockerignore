@@ -1,0 +1,11 @@
+.git
+.turbo
+.angular
+.env
+.env.*
+!.env.example
+node_modules
+**/node_modules
+**/dist
+.pnpm-store
+*.log
