@@ -16,7 +16,7 @@
     "docker:up": "docker compose up --build",
     "docker:down": "docker compose down",
     "collect": "pnpm --filter @hero/corpus run collect",
-    "capstone:check": "tsx scripts/capstone-check.ts"
+    "capstone:check": "pnpm tsx scripts/capstone-check.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
