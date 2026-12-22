@@ -7,3 +7,6 @@ pnpm-lock.yaml
 
 # Prosa: markdown didático e documentação, não é escopo do Prettier
 **/*.md
+
+# Gerado automaticamente pelo drizzle-kit (`pnpm db:generate`)
+packages/agent/drizzle
