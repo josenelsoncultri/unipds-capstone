@@ -16,7 +16,10 @@
     "docker:up": "docker compose up --build",
     "docker:down": "docker compose down",
     "collect": "pnpm --filter @hero/corpus run collect",
-    "capstone:check": "pnpm tsx scripts/capstone-check.ts"
+    "capstone:check": "pnpm tsx scripts/capstone-check.ts",
+    "db:migrate":"pnpm --filter @hero/agent run db:migrate",
+    "db:generate":"pnpm --filter @hero/agent run db:generate",
+    "seed":"pnpm --filter @hero/agent run seed"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

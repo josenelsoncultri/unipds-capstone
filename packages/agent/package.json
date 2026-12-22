@@ -1,0 +1,30 @@
+{
+  "name": "@hero/agent",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./db/schema": "./dist/db/schema.js"
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "eslint src",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "seed": "tsx --env-file-if-exists=../../.env src/seed/run.ts"
+  },
+  "dependencies": {
+    "@langchain/google-vertexai": "^2.1.0",
+    "drizzle-orm": "^0.45.1",
+    "google-auth-library": "^11.4.1",
+    "pg": "8.22.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/pg": "8.21.0",
+    "drizzle-kit": "^0.31.10"
+  }
+}
