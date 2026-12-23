@@ -2,6 +2,7 @@ export * from './db/schema.js';
 export * from './db/client.js';
 export * from './db/retrieve-similar.js';
 export * from './embeddings/vertex.js';
+export * from './graph.js';
 export * from './nodes/grade.js';
 export * from './nodes/retrieve.js';
 export * from './nodes/web-search.js';
