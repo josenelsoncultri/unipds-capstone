@@ -11,10 +11,12 @@ function formatDocuments(documents: RetrievedDoc[]): string {
   }
 
   return documents
-    .map(
-      (doc, index) =>
-        `[${index + 1}] ${doc.ticker} (${doc.companyName} | ${doc.setor}) — Período: ${doc.period} (encerrado em ${doc.periodEnd})\n${doc.paragraph}`,
-    )
+    .map((doc, index) => {
+      if (doc.source === 'web') {
+        return `[${index + 1}] [WEB] ${doc.title} (${doc.sourceUrl})\n${doc.content}`;
+      }
+      return `[${index + 1}] ${doc.ticker} (${doc.companyName} | ${doc.setor}) — Período: ${doc.period} (encerrado em ${doc.periodEnd})\n${doc.paragraph}`;
+    })
     .join('\n\n');
 }
 

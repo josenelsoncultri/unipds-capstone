@@ -4,6 +4,7 @@ import { gradePrompt } from '../prompts/grade.js';
 import { makeGradeNode, type GradeLlm, type GradeResult } from './grade.js';
 
 const sampleDoc: RetrievedDoc = {
+  source: 'cvm',
   id: 1,
   ticker: 'PETR4',
   companyName: 'Petrobras',

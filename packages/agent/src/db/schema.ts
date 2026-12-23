@@ -38,3 +38,27 @@ export const documentos = pgTable(
 
 export type Documento = typeof documentos.$inferSelect;
 export type NewDocumento = typeof documentos.$inferInsert;
+
+export const documentosWeb = pgTable(
+  'documentos_web',
+  {
+    id: serial('id').primaryKey(),
+    query: text('query').notNull(),
+    title: text('title').notNull(),
+    content: text('content').notNull(),
+    sourceUrl: text('source_url').notNull(),
+    fetchedAt: timestamp('fetched_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    embedding: vector('embedding', { dimensions: 768 }),
+  },
+  (table) => [
+    index('documentos_web_expires_at_idx').on(table.expiresAt),
+    index('documentos_web_embedding_hnsw_idx').using(
+      'hnsw',
+      table.embedding.op('vector_cosine_ops'),
+    ),
+  ],
+);
+
+export type DocumentoWeb = typeof documentosWeb.$inferSelect;
+export type NewDocumentoWeb = typeof documentosWeb.$inferInsert;

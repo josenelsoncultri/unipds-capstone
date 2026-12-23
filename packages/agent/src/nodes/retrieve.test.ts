@@ -4,6 +4,7 @@ import type { EmbeddingsClient } from '../embeddings/vertex.js';
 import { makeRetrieveNode, type RetrieveSimilarFn } from './retrieve.js';
 
 const sampleDoc: RetrievedDoc = {
+  source: 'cvm',
   id: 1,
   ticker: 'VALE3',
   companyName: 'Vale',
