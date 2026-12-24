@@ -1,12 +1,20 @@
+import { makeDemoFetchPage, makeDemoSearchProvider } from './demo.js';
+import { buscarPagina } from './fetch-page.js';
 import { makeGoogleCustomSearchProvider } from './google-custom-search.js';
 import { makeSerperProvider } from './serper.js';
-import type { SearchProvider } from './types.js';
+import type { FetchPageFn, SearchProvider } from './types.js';
 
-export type { SearchProvider, SearchResult } from './types.js';
+export type { FetchPageFn, SearchProvider, SearchResult } from './types.js';
+export { makeDemoFetchPage, makeDemoSearchProvider } from './demo.js';
+export { buscarPagina } from './fetch-page.js';
 export { makeSerperProvider } from './serper.js';
 export { makeGoogleCustomSearchProvider } from './google-custom-search.js';
 
 const DEFAULT_PROVIDER = 'serper';
+
+function isDemoMode(): boolean {
+  return process.env.DEMO?.trim().toLowerCase() === 'true';
+}
 
 function requireEnv(name: string, provider: string): string {
   const value = process.env[name]?.trim();
@@ -17,6 +25,10 @@ function requireEnv(name: string, provider: string): string {
 }
 
 export function criarSearchProvider(): SearchProvider {
+  if (isDemoMode()) {
+    return makeDemoSearchProvider();
+  }
+
   const provider = (process.env.SEARCH_PROVIDER?.trim() || DEFAULT_PROVIDER).toLowerCase();
 
   switch (provider) {
@@ -34,4 +46,12 @@ export function criarSearchProvider(): SearchProvider {
         `SEARCH_PROVIDER desconhecido: "${provider}". Valores suportados: serper, google.`,
       );
   }
+}
+
+export function criarBuscarPagina(): FetchPageFn {
+  if (isDemoMode()) {
+    return makeDemoFetchPage();
+  }
+
+  return buscarPagina;
 }

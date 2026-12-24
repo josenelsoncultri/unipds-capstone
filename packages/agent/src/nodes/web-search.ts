@@ -1,7 +1,8 @@
 import type { AgentDb } from '../db/client.js';
 import { documentosWeb, type NewDocumentoWeb } from '../db/schema.js';
 import type { EmbeddingsClient } from '../embeddings/vertex.js';
-import type { SearchProvider } from '../search/types.js';
+import { criarBuscarPagina } from '../search/index.js';
+import type { FetchPageFn, SearchProvider } from '../search/types.js';
 
 export const DEFAULT_MAX_RESULTS_PER_QUERY = 3;
 export const DEFAULT_FETCH_TIMEOUT_MS = 10_000;
@@ -20,6 +21,7 @@ export interface WebSearchOptions {
   chunkOverlap?: number;
   ttlDays?: number;
   now?: () => Date;
+  fetchPage?: FetchPageFn;
 }
 
 export interface WebSearchState {
@@ -112,6 +114,7 @@ export function makeWebSearchNode(
   const chunkOverlap = options.chunkOverlap ?? DEFAULT_CHUNK_OVERLAP;
   const ttlDays = options.ttlDays ?? DEFAULT_TTL_DAYS;
   const getNow = options.now ?? (() => new Date());
+  const fetchPage = options.fetchPage ?? criarBuscarPagina();
 
   return async (state: WebSearchState): Promise<Record<string, never>> => {
     const queries = buildSearchQueries(state.question, state.missingAspects);
@@ -127,16 +130,8 @@ export function makeWebSearchNode(
       const results = (await searchProvider.search(query)).slice(0, maxResultsPerQuery);
 
       for (const result of results) {
-        let html: string;
-        try {
-          const response = await fetch(result.url, {
-            signal: AbortSignal.timeout(fetchTimeoutMs),
-          });
-          if (!response.ok) {
-            continue;
-          }
-          html = await response.text();
-        } catch {
+        const html = await fetchPage(result.url, fetchTimeoutMs);
+        if (html === undefined) {
           continue;
         }
 

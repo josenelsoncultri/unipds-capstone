@@ -96,6 +96,7 @@ pnpm capstone:check   # verificações de produção
 
 **Nunca:**
 - Escrever segredo, chave ou connection string em arquivo versionado. Tudo vem de variável de ambiente, e em produção do Secret Manager.
+- Adicionar ou passar a ler uma nova variável de ambiente atrelada ao `.env` sem documentá-la em `.env.example` (com comentário curto explicando propósito e se é opcional).
 - Commitar os ZIPs ou CSVs brutos da CVM. Apenas os JSONs normalizados são versionados.
 - Usar LLM para gerar os parágrafos do corpus. São determinísticos, por template.
 - Adicionar `any` sem comentário justificando. `unknown` com narrowing é preferível.
