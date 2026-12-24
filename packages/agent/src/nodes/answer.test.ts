@@ -59,16 +59,16 @@ describe('makeAnswerNode', () => {
     });
 
     expect(llm.invoke).toHaveBeenCalledTimes(1);
-    expect(result.answer).toContain('No 4T24, a Petrobras reportou lucro líquido de 25000.');
-    expect(result.answer).toContain('Fontes:');
-    expect(result.answer).toContain(
+    expect(result.answerText).toContain('No 4T24, a Petrobras reportou lucro líquido de 25000.');
+    expect(result.answerText).toContain('Fontes:');
+    expect(result.answerText).toContain(
       '- PETR4 — 2024Q4 (data-base: 2024-12-31) — https://cvm.example.com/petr4-2024q4',
     );
-    expect(result.answer).toContain(
+    expect(result.answerText).toContain(
       '- Petrobras anuncia dividendos extraordinários — https://news.example.com/petr4-dividendos',
     );
     expect(
-      result.answer.match(/https:\/\/news\.example\.com\/petr4-dividendos/g),
+      result.answerText.match(/https:\/\/news\.example\.com\/petr4-dividendos/g),
     ).toHaveLength(1);
   });
 
@@ -84,12 +84,12 @@ describe('makeAnswerNode', () => {
       sufficient: true,
     });
 
-    expect(result.answer).toContain(GUARDRAIL_MESSAGE);
-    expect(result.answer).not.toContain('recomendo');
-    expect(result.answer).toContain(
+    expect(result.answerText).toContain(GUARDRAIL_MESSAGE);
+    expect(result.answerText).not.toContain('recomendo');
+    expect(result.answerText).toContain(
       '- PETR4 — 2024Q4 (data-base: 2024-12-31) — https://cvm.example.com/petr4-2024q4',
     );
-    expect(result.answer).toContain(
+    expect(result.answerText).toContain(
       '- Petrobras anuncia dividendos extraordinários — https://news.example.com/petr4-dividendos',
     );
   });

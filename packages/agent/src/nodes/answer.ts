@@ -15,7 +15,7 @@ export interface AnswerState {
 }
 
 export interface AnswerNodeResult {
-  answer: string;
+  answerText: string;
 }
 
 function extractText(output: AnswerLlmOutput): string {
@@ -44,7 +44,7 @@ export function makeAnswerNode(llm: AnswerLlm) {
     const rawAnswer = extractText(output);
 
     return {
-      answer: formatResposta(rawAnswer, state.documents),
+      answerText: formatResposta(rawAnswer, state.documents),
     };
   };
 }

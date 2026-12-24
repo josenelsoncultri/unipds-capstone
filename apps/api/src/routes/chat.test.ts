@@ -68,7 +68,7 @@ describe('POST /api/chat', () => {
         yield { webSearch: {} };
         yield {
           answer: {
-            answer: `Resumo para: ${question}`,
+            answerText: `Resumo para: ${question}`,
           },
         };
       },

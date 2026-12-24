@@ -82,7 +82,8 @@ export function toChatEvent(nodeName: string, update: unknown): ChatEvent | null
     case 'webSearch':
       return { node: 'webSearch' };
     case 'answer': {
-      const answer = isRecord(update) && typeof update.answer === 'string' ? update.answer : '';
+      const answer =
+        isRecord(update) && typeof update.answerText === 'string' ? update.answerText : '';
       return { node: 'answer', answer };
     }
     default:
