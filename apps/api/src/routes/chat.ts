@@ -3,9 +3,9 @@ import { chatRequestSchema } from '@hero/contracts';
 import { formatSseEvent, toChatEvent, toErrorEvent } from './chat-event.js';
 
 export interface GraphLike {
-  stream(
-    input: { question: string },
-  ): AsyncIterable<Record<string, unknown>> | Promise<AsyncIterable<Record<string, unknown>>>;
+  stream(input: {
+    question: string;
+  }): AsyncIterable<Record<string, unknown>> | Promise<AsyncIterable<Record<string, unknown>>>;
 }
 
 export interface ChatRouteOptions {

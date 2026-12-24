@@ -67,9 +67,9 @@ describe('makeAnswerNode', () => {
     expect(result.answerText).toContain(
       '- Petrobras anuncia dividendos extraordinários — https://news.example.com/petr4-dividendos',
     );
-    expect(
-      result.answerText.match(/https:\/\/news\.example\.com\/petr4-dividendos/g),
-    ).toHaveLength(1);
+    expect(result.answerText.match(/https:\/\/news\.example\.com\/petr4-dividendos/g)).toHaveLength(
+      1,
+    );
   });
 
   it('substitui resposta inteira pelo aviso fixo de guardrail quando LLM tenta recomendar e mantém as citações', async () => {

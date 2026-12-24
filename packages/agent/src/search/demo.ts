@@ -35,7 +35,8 @@ const DEMO_FIXTURES: DemoFixture[] = [
 </html>`,
       },
       {
-        title: 'Vale mantém projeção de produção de minério de ferro e reforça disciplina de custos',
+        title:
+          'Vale mantém projeção de produção de minério de ferro e reforça disciplina de custos',
         snippet:
           'Administração reafirma meta anual entre 325 Mt e 335 Mt e destaca recuperação esperada de embarques a partir do 2T26.',
         url: 'https://demo.local/vale/guidance-producao',
@@ -58,7 +59,8 @@ const DEMO_FIXTURES: DemoFixture[] = [
     matchers: ['petr4', 'petr3', 'petrobras', 'petr'],
     results: [
       {
-        title: 'Petrobras (PETR4) divulga Fato Relevante sobre aprovação de investimentos e produção no pré-sal',
+        title:
+          'Petrobras (PETR4) divulga Fato Relevante sobre aprovação de investimentos e produção no pré-sal',
         snippet:
           'Companhia informa entrada em operação de nova plataforma no campo de Búzios e atualização do cronograma de investimentos do plano estratégico.',
         url: 'https://demo.local/petrobras/fato-relevante-2026',
@@ -97,7 +99,8 @@ const DEMO_FIXTURES: DemoFixture[] = [
     matchers: ['klbn11', 'klbn4', 'klbn3', 'klbn', 'klabin'],
     results: [
       {
-        title: 'Klabin (KLBN11) explica prejuízo no 1T26: resultado financeiro e câmbio pesam no balanço',
+        title:
+          'Klabin (KLBN11) explica prejuízo no 1T26: resultado financeiro e câmbio pesam no balanço',
         snippet:
           'Apesar do desempenho operacional resiliente em embalagens e celulose, variação cambial sobre dívida em dólar e despesas financeiras levaram ao prejuízo líquido no 1T26.',
         url: 'https://demo.local/klabin/resultado-1t26',

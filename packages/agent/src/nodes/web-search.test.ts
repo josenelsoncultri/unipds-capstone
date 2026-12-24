@@ -156,9 +156,9 @@ describe('makeWebSearchNode', () => {
       ttlDays: 3,
     });
 
-    await expect(
-      webSearch({ question: 'ITUB4', missingAspects: ['notícia'] }),
-    ).resolves.toEqual({});
+    await expect(webSearch({ question: 'ITUB4', missingAspects: ['notícia'] })).resolves.toEqual(
+      {},
+    );
     expect(inserted).toHaveLength(1);
     expect(inserted[0]?.title).toBe('OK');
     expect(inserted[0]?.content).toBe('Texto válido');

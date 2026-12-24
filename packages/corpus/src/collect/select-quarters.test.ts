@@ -208,10 +208,7 @@ describe('buscarContaPorDescricao (posição de conta por setor)', () => {
 describe('subtrairValorConta', () => {
   it('subtrai mantendo a mesma escala monetária', () => {
     expect(
-      subtrairValorConta(
-        { valor: 5000, escalaMoeda: 'MIL' },
-        { valor: 3200, escalaMoeda: 'MIL' },
-      ),
+      subtrairValorConta({ valor: 5000, escalaMoeda: 'MIL' }, { valor: 3200, escalaMoeda: 'MIL' }),
     ).toEqual({ valor: 1800, escalaMoeda: 'MIL' });
   });
 

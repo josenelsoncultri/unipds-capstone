@@ -74,7 +74,10 @@ describe('retrieveSimilar', () => {
   it('combina documentos CVM e web ordenados apenas pela distância com default 5', async () => {
     const farCvmRow = { ...sampleCvmRow, id: 2, distance: 0.3 };
     const midWebRow = { ...sampleWebRow, id: 11, distance: 0.2 };
-    const { db, calls, select } = createFakeDb([sampleCvmRow, farCvmRow], [sampleWebRow, midWebRow]);
+    const { db, calls, select } = createFakeDb(
+      [sampleCvmRow, farCvmRow],
+      [sampleWebRow, midWebRow],
+    );
 
     const result = await retrieveSimilar(db, [0.1, 0.2, 0.3]);
 
@@ -109,12 +112,12 @@ describe('retrieveSimilar', () => {
       { table: documentos, limit: 2 },
       { table: documentosWeb, limit: 2 },
     ]);
-    expect(result.map((doc) => ({ source: doc.source, id: doc.id, distance: doc.distance }))).toEqual(
-      [
-        { source: 'web', id: 10, distance: 0.05 },
-        { source: 'cvm', id: 2, distance: 0.1 },
-      ],
-    );
+    expect(
+      result.map((doc) => ({ source: doc.source, id: doc.id, distance: doc.distance })),
+    ).toEqual([
+      { source: 'web', id: 10, distance: 0.05 },
+      { source: 'cvm', id: 2, distance: 0.1 },
+    ]);
   });
 
   it('retorna lista vazia sem consultar o banco quando topK <= 0 ou embedding vazio', async () => {

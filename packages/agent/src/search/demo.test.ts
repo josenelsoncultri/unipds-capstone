@@ -36,7 +36,9 @@ describe('makeDemoSearchProvider e makeDemoFetchPage', () => {
     const search = makeDemoSearchProvider();
     const fetchPage = makeDemoFetchPage();
 
-    const byName = await search.search('Houve algum fato relevante recente envolvendo a Petrobras?');
+    const byName = await search.search(
+      'Houve algum fato relevante recente envolvendo a Petrobras?',
+    );
     const byTicker = await search.search('PETR4 fato relevante');
 
     expect(byName.length).toBeGreaterThan(0);
