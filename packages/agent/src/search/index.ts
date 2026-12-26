@@ -1,14 +1,25 @@
 import { makeDemoFetchPage, makeDemoSearchProvider } from './demo.js';
 import { buscarPagina } from './fetch-page.js';
 import { makeGoogleCustomSearchProvider } from './google-custom-search.js';
+import { comResiliencia } from './resilience.js';
 import { makeSerperProvider } from './serper.js';
 import type { FetchPageFn, SearchProvider } from './types.js';
 
+export { DEFAULT_SEARCH_TIMEOUT_MS } from './types.js';
 export type { FetchPageFn, SearchProvider, SearchResult } from './types.js';
 export { makeDemoFetchPage, makeDemoSearchProvider } from './demo.js';
 export { buscarPagina } from './fetch-page.js';
 export { makeSerperProvider } from './serper.js';
 export { makeGoogleCustomSearchProvider } from './google-custom-search.js';
+export {
+  CircuitOpenError,
+  DEFAULT_ATRASO_BASE_MS,
+  DEFAULT_LIMITE_FALHAS,
+  DEFAULT_MAX_TENTATIVAS,
+  DEFAULT_TEMPO_RESFRIAMENTO_MS,
+  comResiliencia,
+  type ResilienciaOptions,
+} from './resilience.js';
 
 const DEFAULT_PROVIDER = 'serper';
 
@@ -34,12 +45,12 @@ export function criarSearchProvider(): SearchProvider {
   switch (provider) {
     case 'serper': {
       const apiKey = requireEnv('SERPER_API_KEY', 'serper');
-      return makeSerperProvider(apiKey);
+      return comResiliencia(makeSerperProvider(apiKey));
     }
     case 'google': {
       const apiKey = requireEnv('GOOGLE_CSE_API_KEY', 'google');
       const cx = requireEnv('GOOGLE_CSE_CX', 'google');
-      return makeGoogleCustomSearchProvider(apiKey, cx);
+      return comResiliencia(makeGoogleCustomSearchProvider(apiKey, cx));
     }
     default:
       throw new Error(

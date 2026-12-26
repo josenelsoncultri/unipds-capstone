@@ -1,4 +1,4 @@
-import type { SearchProvider, SearchResult } from './types.js';
+import { DEFAULT_SEARCH_TIMEOUT_MS, type SearchProvider, type SearchResult } from './types.js';
 
 const SERPER_API_URL = 'https://google.serper.dev/search';
 
@@ -12,7 +12,10 @@ interface SerperResponse {
   organic?: SerperOrganicItem[];
 }
 
-export function makeSerperProvider(apiKey: string): SearchProvider {
+export function makeSerperProvider(
+  apiKey: string,
+  timeoutMs = DEFAULT_SEARCH_TIMEOUT_MS,
+): SearchProvider {
   return {
     async search(query: string): Promise<SearchResult[]> {
       const response = await fetch(SERPER_API_URL, {
@@ -22,6 +25,7 @@ export function makeSerperProvider(apiKey: string): SearchProvider {
           'X-API-KEY': apiKey,
         },
         body: JSON.stringify({ q: query }),
+        signal: AbortSignal.timeout(timeoutMs),
       });
 
       if (!response.ok) {

@@ -1,4 +1,4 @@
-import type { SearchProvider, SearchResult } from './types.js';
+import { DEFAULT_SEARCH_TIMEOUT_MS, type SearchProvider, type SearchResult } from './types.js';
 
 const GOOGLE_CUSTOM_SEARCH_URL = 'https://www.googleapis.com/customsearch/v1';
 
@@ -12,7 +12,11 @@ interface GoogleCustomSearchResponse {
   items?: GoogleCustomSearchItem[];
 }
 
-export function makeGoogleCustomSearchProvider(apiKey: string, cx: string): SearchProvider {
+export function makeGoogleCustomSearchProvider(
+  apiKey: string,
+  cx: string,
+  timeoutMs = DEFAULT_SEARCH_TIMEOUT_MS,
+): SearchProvider {
   return {
     async search(query: string): Promise<SearchResult[]> {
       const url = new URL(GOOGLE_CUSTOM_SEARCH_URL);
@@ -22,6 +26,7 @@ export function makeGoogleCustomSearchProvider(apiKey: string, cx: string): Sear
 
       const response = await fetch(url.toString(), {
         method: 'GET',
+        signal: AbortSignal.timeout(timeoutMs),
       });
 
       if (!response.ok) {

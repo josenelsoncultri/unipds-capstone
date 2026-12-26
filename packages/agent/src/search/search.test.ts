@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  DEFAULT_SEARCH_TIMEOUT_MS,
   criarSearchProvider,
   makeGoogleCustomSearchProvider,
   makeSerperProvider,
@@ -21,10 +22,12 @@ function mockFetchJson(body: unknown, init?: { ok?: boolean; status?: number }) 
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
+  vi.restoreAllMocks();
 });
 
 describe('makeSerperProvider', () => {
   it('chama POST google.serper.dev/search com X-API-KEY e mapeia organic[]', async () => {
+    const timeoutSpy = vi.spyOn(AbortSignal, 'timeout');
     const fetchMock = mockFetchJson({
       organic: [
         {
@@ -43,6 +46,7 @@ describe('makeSerperProvider', () => {
     const provider = makeSerperProvider('serper-test-key');
     const results = await provider.search('PETR4 lucro 4T24');
 
+    expect(timeoutSpy).toHaveBeenCalledWith(DEFAULT_SEARCH_TIMEOUT_MS);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledWith('https://google.serper.dev/search', {
       method: 'POST',
@@ -51,6 +55,7 @@ describe('makeSerperProvider', () => {
         'X-API-KEY': 'serper-test-key',
       },
       body: JSON.stringify({ q: 'PETR4 lucro 4T24' }),
+      signal: expect.any(AbortSignal),
     });
     expect(results).toEqual([
       {
@@ -85,6 +90,7 @@ describe('makeSerperProvider', () => {
 
 describe('makeGoogleCustomSearchProvider', () => {
   it('chama GET googleapis.com/customsearch/v1 com key, cx, q e mapeia items[]', async () => {
+    const timeoutSpy = vi.spyOn(AbortSignal, 'timeout');
     const fetchMock = mockFetchJson({
       items: [
         {
@@ -98,6 +104,7 @@ describe('makeGoogleCustomSearchProvider', () => {
     const provider = makeGoogleCustomSearchProvider('google-test-key', 'cse-123');
     const results = await provider.search('ITUB4 fato relevante');
 
+    expect(timeoutSpy).toHaveBeenCalledWith(DEFAULT_SEARCH_TIMEOUT_MS);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const [calledUrl, calledInit] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     const parsedUrl = new URL(calledUrl);
@@ -107,7 +114,10 @@ describe('makeGoogleCustomSearchProvider', () => {
     expect(parsedUrl.searchParams.get('key')).toBe('google-test-key');
     expect(parsedUrl.searchParams.get('cx')).toBe('cse-123');
     expect(parsedUrl.searchParams.get('q')).toBe('ITUB4 fato relevante');
-    expect(calledInit).toEqual({ method: 'GET' });
+    expect(calledInit).toEqual({
+      method: 'GET',
+      signal: expect.any(AbortSignal),
+    });
     expect(results).toEqual([
       {
         title: 'Fato Relevante ITUB4',

@@ -1,3 +1,5 @@
+export const DEFAULT_SEARCH_TIMEOUT_MS = 10_000;
+
 export interface SearchResult {
   title: string;
   snippet: string;
