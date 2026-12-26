@@ -14,18 +14,7 @@ export interface ChatRouteOptions {
 
 const chatRoute: FastifyPluginAsync<ChatRouteOptions> = async (app, { graph }) => {
   app.post('/chat', async (request, reply) => {
-    const parsed = chatRequestSchema.safeParse(request.body);
-    if (!parsed.success) {
-      return reply
-        .code(400)
-        .type('application/problem+json')
-        .send({
-          type: 'about:blank',
-          title: 'Requisição inválida',
-          status: 400,
-          detail: parsed.error.issues.map((issue) => issue.message).join('; '),
-        });
-    }
+    const body = chatRequestSchema.parse(request.body);
 
     if (!graph) {
       return reply.code(503).type('application/problem+json').send({
@@ -44,7 +33,7 @@ const chatRoute: FastifyPluginAsync<ChatRouteOptions> = async (app, { graph }) =
     });
 
     try {
-      const stream = await graph.stream({ question: parsed.data.question });
+      const stream = await graph.stream({ question: body.question });
 
       for await (const chunk of stream) {
         for (const [nodeName, update] of Object.entries(chunk)) {

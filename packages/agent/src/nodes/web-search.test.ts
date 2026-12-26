@@ -172,7 +172,9 @@ describe('makeWebSearchNode', () => {
       search: vi
         .fn()
         .mockRejectedValueOnce(new Error('Circuito aberto'))
-        .mockResolvedValueOnce([{ title: 'Segunda OK', snippet: '', url: 'https://example.com/2' }]),
+        .mockResolvedValueOnce([
+          { title: 'Segunda OK', snippet: '', url: 'https://example.com/2' },
+        ]),
     };
 
     const fetchMock = vi.fn(async () => ({
@@ -213,9 +215,7 @@ describe('makeWebSearchNode', () => {
 
     const webSearch = makeWebSearchNode(searchProvider, embeddings, insertWebDocs);
 
-    await expect(
-      webSearch({ question: 'PETR4', missingAspects: ['a', 'b'] }),
-    ).resolves.toEqual({});
+    await expect(webSearch({ question: 'PETR4', missingAspects: ['a', 'b'] })).resolves.toEqual({});
     expect(searchProvider.search).toHaveBeenCalledTimes(2);
     expect(insertWebDocs).not.toHaveBeenCalled();
   });
