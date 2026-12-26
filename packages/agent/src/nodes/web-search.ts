@@ -125,7 +125,12 @@ export function makeWebSearchNode(
     const docsToInsert: NewDocumentoWeb[] = [];
 
     for (const query of queries) {
-      const results = (await searchProvider.search(query)).slice(0, maxResultsPerQuery);
+      let results;
+      try {
+        results = (await searchProvider.search(query)).slice(0, maxResultsPerQuery);
+      } catch {
+        continue;
+      }
 
       for (const result of results) {
         const html = await fetchPage(result.url, fetchTimeoutMs);

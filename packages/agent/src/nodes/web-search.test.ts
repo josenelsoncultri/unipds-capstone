@@ -166,4 +166,57 @@ describe('makeWebSearchNode', () => {
       3 * 24 * 60 * 60 * 1000,
     );
   });
+
+  it('continua para a próxima query quando searchProvider.search falha em uma delas', async () => {
+    const searchProvider: SearchProvider = {
+      search: vi
+        .fn()
+        .mockRejectedValueOnce(new Error('Circuito aberto'))
+        .mockResolvedValueOnce([{ title: 'Segunda OK', snippet: '', url: 'https://example.com/2' }]),
+    };
+
+    const fetchMock = vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      text: async () => '<p>Conteúdo recuperado</p>',
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const embeddings: EmbeddingsClient = {
+      embedDocuments: vi.fn(async () => [[0.5, 0.5]]),
+    };
+    const inserted: NewDocumentoWeb[] = [];
+    const insertWebDocs = vi.fn(async (docs: NewDocumentoWeb[]) => {
+      inserted.push(...docs);
+    });
+
+    const webSearch = makeWebSearchNode(searchProvider, embeddings, insertWebDocs);
+
+    await expect(
+      webSearch({ question: 'VALE3', missingAspects: ['falha', 'sucesso'] }),
+    ).resolves.toEqual({});
+    expect(searchProvider.search).toHaveBeenCalledTimes(2);
+    expect(inserted).toHaveLength(1);
+    expect(inserted[0]?.title).toBe('Segunda OK');
+  });
+
+  it('não insere documentos nem propaga erro quando todas as queries falham', async () => {
+    const searchProvider: SearchProvider = {
+      search: vi.fn(async () => {
+        throw new Error('Serper fora do ar');
+      }),
+    };
+    const embeddings: EmbeddingsClient = {
+      embedDocuments: vi.fn(async () => []),
+    };
+    const insertWebDocs = vi.fn(async () => {});
+
+    const webSearch = makeWebSearchNode(searchProvider, embeddings, insertWebDocs);
+
+    await expect(
+      webSearch({ question: 'PETR4', missingAspects: ['a', 'b'] }),
+    ).resolves.toEqual({});
+    expect(searchProvider.search).toHaveBeenCalledTimes(2);
+    expect(insertWebDocs).not.toHaveBeenCalled();
+  });
 });

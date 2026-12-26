@@ -186,4 +186,31 @@ describe('buildGraph', () => {
     expect(answerText).toContain('Fontes:');
     expect(deps.searchProvider.search).toHaveBeenCalledTimes(MAX_ITERATIONS - 1);
   });
+
+  it('degrada graciosamente e termina em answer quando searchProvider sempre falha', async () => {
+    const { llm, invoke } = createFakeGradeLlm([
+      { sufficient: false, missingAspects: ['fato relevante recente'] },
+    ]);
+    const deps = createBaseDeps(llm);
+    deps.searchProvider = {
+      search: vi.fn(async () => {
+        throw new Error('Circuito aberto: provedor de busca indisponível');
+      }),
+    };
+    const app = buildGraph(deps);
+
+    const { nodes, iterations, answerText } = await collectVisitedNodes(
+      app,
+      'Qual o lucro e o guidance recente da PETR4?',
+    );
+
+    expect(nodes).toEqual(['retrieve', 'grade', 'webSearch', 'retrieve', 'grade', 'answer']);
+    expect(iterations).toBe(MAX_ITERATIONS);
+    expect(invoke).toHaveBeenCalledTimes(MAX_ITERATIONS);
+    expect(deps.searchProvider.search).toHaveBeenCalledTimes(MAX_ITERATIONS - 1);
+    expect(deps.insertWebDocs).not.toHaveBeenCalled();
+    expect(deps.answerLlm.invoke).toHaveBeenCalledTimes(1);
+    expect(answerText).toContain('No 4T24, a PETR4 reportou lucro líquido de 25000.');
+    expect(answerText).toContain('Fontes:');
+  });
 });
