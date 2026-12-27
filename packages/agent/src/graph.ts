@@ -86,3 +86,5 @@ export function buildGraph(deps: GraphDeps) {
     .addEdge('answer', END)
     .compile();
 }
+
+export type ResearchGraph = ReturnType<typeof buildGraph>;

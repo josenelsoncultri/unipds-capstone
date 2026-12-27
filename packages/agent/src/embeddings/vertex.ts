@@ -4,10 +4,13 @@ export interface EmbeddingsClient {
   embedDocuments(texts: string[]): Promise<number[][]>;
 }
 
+export const DEFAULT_EMBEDDING_DIMENSIONS = 768;
+
 export interface VertexEmbeddingsOptions {
   model?: string;
   location?: string;
   projectId?: string;
+  outputDimensionality?: number;
 }
 
 interface PredictResponse {
@@ -23,10 +26,14 @@ interface PredictResponse {
  * Isolado em função própria para que o modo DEMO possa substituí-lo por um fake sem chamadas de rede.
  */
 export function createVertexEmbeddings(options: VertexEmbeddingsOptions = {}): EmbeddingsClient {
-  const model = options.model ?? process.env.EMBEDDING_MODEL ?? 'text-embedding-004';
-  const location = options.location ?? process.env.GOOGLE_CLOUD_LOCATION ?? 'us-central1';
+  const model = options.model ?? process.env.MODEL_EMBEDDING ?? process.env.EMBEDDING_MODEL;
+  if (!model) {
+    throw new Error('MODEL_EMBEDDING não definida.');
+  }
+  const location = options.location ?? process.env.GOOGLE_CLOUD_LOCATION ?? 'global';
   const configuredProject =
     options.projectId ?? process.env.GOOGLE_CLOUD_PROJECT ?? process.env.GCLOUD_PROJECT;
+  const outputDimensionality = options.outputDimensionality ?? DEFAULT_EMBEDDING_DIMENSIONS;
 
   const auth = new GoogleAuth({
     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
@@ -43,7 +50,9 @@ export function createVertexEmbeddings(options: VertexEmbeddingsOptions = {}): E
         throw new Error('Não foi possível obter access token do Google Auth.');
       }
 
-      const url = `https://${location}-aiplatform.googleapis.com/v1/projects/${projectId}/locations/${location}/publishers/google/models/${model}:predict`;
+      const host =
+        location === 'global' ? 'aiplatform.googleapis.com' : `${location}-aiplatform.googleapis.com`;
+      const url = `https://${host}/v1/projects/${projectId}/locations/${location}/publishers/google/models/${model}:predict`;
 
       const response = await fetch(url, {
         method: 'POST',
@@ -53,6 +62,7 @@ export function createVertexEmbeddings(options: VertexEmbeddingsOptions = {}): E
         },
         body: JSON.stringify({
           instances: texts.map((content) => ({ content })),
+          parameters: { outputDimensionality },
         }),
       });
 

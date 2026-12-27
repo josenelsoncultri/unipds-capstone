@@ -1,0 +1,25 @@
+{
+  "name": "@hero/mcp-server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "hero-mcp-server": "./dist/stdio.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/stdio.js",
+    "dev": "tsx --env-file-if-exists=../../.env src/stdio.ts",
+    "test": "vitest run",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "@hero/agent": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "4.4.3"
+  }
+}

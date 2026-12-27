@@ -21,8 +21,13 @@ Cria (ou completa, se já existir) o .env na raiz do repositório — é o que t
 Depois de registrar o servidor. O comando que funcionou, após os dois erros mostrados na aula:
 
 ```bash
-claude mcp add ai-researcher -- node --env-file=.env packages/mcp-server/dist/index.js
+claude mcp add ai-researcher -- node --env-file=.env packages/mcp-server/dist/stdio.js
+
+# ou, para o Antigravity
+agy mcp add ai-researcher node --env-file=.env packages/mcp-server/dist/stdio.js
 ```
+
+> Nota: `dist/index.js` apenas reexporta a API pública sem iniciar o transporte stdio; o entrypoint executável é `dist/stdio.js`. Se o cliente MCP iniciar o processo fora da raiz do repositório, use caminhos absolutos tanto em `--env-file=` quanto no caminho de `dist/stdio.js`.
 
 Pergunta feita numa conversa nova do Claude Code:
 
