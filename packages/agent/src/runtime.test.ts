@@ -57,4 +57,35 @@ describe('runtime (getDefaultGraph)', () => {
     runtime.getDefaultGraph();
     expect(buildGraph).toHaveBeenCalledTimes(2);
   });
+
+  it('mantém grade e answer em GOOGLE_CLOUD_LOCATION mesmo quando GOOGLE_CLOUD_EMBEDDING_LOCATION difere', async () => {
+    vi.stubEnv('MODEL_GRADE', 'gemini-3.5-flash-lite');
+    vi.stubEnv('MODEL_ANSWER', 'gemini-3.7-flash');
+    vi.stubEnv('GOOGLE_CLOUD_LOCATION', 'global');
+    vi.stubEnv('GOOGLE_CLOUD_EMBEDDING_LOCATION', 'us-central1');
+
+    const ChatVertexAI = vi.fn(function () {
+      return {
+        invoke: vi.fn(),
+        withStructuredOutput: vi.fn(() => ({ invoke: vi.fn() })),
+      };
+    });
+
+    vi.doMock('@langchain/google-vertexai', () => ({ ChatVertexAI }));
+
+    const runtime = await import('./runtime.js');
+    runtime.createGradeLlm();
+    runtime.createAnswerLlm();
+
+    expect(ChatVertexAI).toHaveBeenCalledWith({
+      model: 'gemini-3.5-flash-lite',
+      location: 'global',
+      temperature: 0,
+    });
+    expect(ChatVertexAI).toHaveBeenCalledWith({
+      model: 'gemini-3.7-flash',
+      location: 'global',
+      temperature: 0,
+    });
+  });
 });

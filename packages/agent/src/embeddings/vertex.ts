@@ -21,6 +21,15 @@ interface PredictResponse {
   }>;
 }
 
+function resolveEmbeddingLocation(location?: string): string {
+  return (
+    location?.trim() ||
+    process.env.GOOGLE_CLOUD_EMBEDDING_LOCATION?.trim() ||
+    process.env.GOOGLE_CLOUD_LOCATION?.trim() ||
+    'global'
+  );
+}
+
 /**
  * Cria o cliente real de embeddings da Vertex AI enviando o lote completo em uma única chamada `:predict`.
  * Isolado em função própria para que o modo DEMO possa substituí-lo por um fake sem chamadas de rede.
@@ -30,7 +39,7 @@ export function createVertexEmbeddings(options: VertexEmbeddingsOptions = {}): E
   if (!model) {
     throw new Error('MODEL_EMBEDDING não definida.');
   }
-  const location = options.location ?? process.env.GOOGLE_CLOUD_LOCATION ?? 'global';
+  const location = resolveEmbeddingLocation(options.location);
   const configuredProject =
     options.projectId ?? process.env.GOOGLE_CLOUD_PROJECT ?? process.env.GCLOUD_PROJECT;
   const outputDimensionality = options.outputDimensionality ?? DEFAULT_EMBEDDING_DIMENSIONS;
