@@ -10,13 +10,16 @@ export interface GraphLike {
 
 export interface ChatRouteOptions {
   graph?: GraphLike;
+  getGraph?: () => GraphLike | Promise<GraphLike>;
 }
 
-const chatRoute: FastifyPluginAsync<ChatRouteOptions> = async (app, { graph }) => {
+const chatRoute: FastifyPluginAsync<ChatRouteOptions> = async (app, { graph, getGraph }) => {
   app.post('/chat', async (request, reply) => {
     const body = chatRequestSchema.parse(request.body);
 
-    if (!graph) {
+    const activeGraph = graph ?? (getGraph ? await getGraph() : undefined);
+
+    if (!activeGraph) {
       return reply.code(503).type('application/problem+json').send({
         type: 'about:blank',
         title: 'Serviço indisponível',
@@ -33,7 +36,7 @@ const chatRoute: FastifyPluginAsync<ChatRouteOptions> = async (app, { graph }) =
     });
 
     try {
-      const stream = await graph.stream({ question: body.question });
+      const stream = await activeGraph.stream({ question: body.question });
 
       for await (const chunk of stream) {
         for (const [nodeName, update] of Object.entries(chunk)) {

@@ -13,13 +13,16 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node dist/stdio.js",
+    "start:http": "node dist/http.js",
     "dev": "tsx --env-file-if-exists=../../.env src/stdio.ts",
+    "dev:http": "tsx --env-file-if-exists=../../.env src/http.ts",
     "test": "vitest run",
     "lint": "eslint src"
   },
   "dependencies": {
     "@hero/agent": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.32.3",
+    "fastify": "5.11.2",
     "zod": "4.4.3"
   }
 }
