@@ -105,6 +105,8 @@ describe('modo DEMO=true no grafo inteiro', () => {
     expect(result.sufficient).toBe(true);
     expect(result.documents).toEqual([DEMO_VALE_DOC]);
     expect(result.answerText).toContain('Vale S.A.');
+    expect(result.answerText).toContain('R$ 56,7 bilhões');
+    expect(result.answerText).toContain('2025-09-30');
     expect(result.answerText).toContain('Fontes:');
     expect(fetchMock).not.toHaveBeenCalled();
   });

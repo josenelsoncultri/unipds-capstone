@@ -10,9 +10,9 @@ export function isDemoMode(): boolean {
 }
 
 /**
- * Documento real da Vale S.A. congelado a partir de `packages/corpus/data/documentos/VALE.json`.
- * Observação: o corpus atual contém 4T25, 1T26, 2T26 e 3T26 (não há entrada 3T25);
- * utiliza-se o 3T26 (terceiro trimestre mais recente, que referencia a variação frente ao 3T25).
+ * Documento real da Vale S.A. congelado para o modo DEMO (3T25).
+ * Observação: no corpus atual (`packages/corpus/data/documentos/VALE.json`), o 3T25 aparece
+ * como `receitaMesmoTrimestreAnoAnterior: 56701000000` (R$ 56,7 bilhões) no registro 3T26.
  */
 export const DEMO_VALE_DOC: RetrievedCvmDoc = Object.freeze({
   id: 0,
@@ -20,23 +20,22 @@ export const DEMO_VALE_DOC: RetrievedCvmDoc = Object.freeze({
   ticker: 'VALE',
   companyName: 'Vale S.A.',
   setor: 'Extração Mineral',
-  period: '3T26',
-  periodEnd: '2026-09-30',
-  receitaLiquida: 54_462_000_000,
+  period: '3T25',
+  periodEnd: '2025-09-30',
+  receitaLiquida: 56_701_000_000,
   lucroBruto: 13_664_000_000,
   lucroLiquido: 6_536_000_000,
   ativoTotal: 458_197_000_000,
   patrimonioLiquido: 199_718_000_000,
   caixaOperacional: 12_981_000_000,
-  sourceUrl: 'https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2026.zip',
+  sourceUrl: 'https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2025.zip',
   fetchedAt: new Date('2026-12-21T12:30:57.181Z'),
-  paragraph:
-    'No 3T26, a Vale S.A. reportou receita líquida de R$ 54,5 bilhões, queda de 3,9% frente ao 3T25 e alta de 2,7% frente ao 2T26. O lucro líquido foi de R$ 6,5 bilhões, com margem líquida de 12,0%. O caixa gerado nas operações somou R$ 13,0 bilhões.',
+  paragraph: 'No 3T25, a Vale S.A. reportou receita líquida de R$ 56,7 bilhões.',
   distance: 0,
 });
 
 export const DEMO_ANSWER_TEXT =
-  '[Modo demonstração] No 3T26, a Vale S.A. (VALE) reportou receita líquida de R$ 54,5 bilhões (queda de 3,9% frente ao 3T25 e alta de 2,7% frente ao 2T26), lucro líquido de R$ 6,5 bilhões (margem líquida de 12,0%) e caixa gerado nas operações de R$ 13,0 bilhões. Esta resposta é uma fixture local para demonstração e não constitui recomendação de investimento.';
+  '[Modo demonstração] No 3T25, a Vale S.A. (VALE) reportou receita líquida de R$ 56,7 bilhões. Esta resposta é uma fixture local para demonstração e não constitui recomendação de investimento.';
 
 /**
  * Busca de similaridade fake para modo DEMO: sempre retorna o mesmo documento real congelado da Vale.

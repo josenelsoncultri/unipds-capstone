@@ -305,24 +305,37 @@
   margin: 0;
 }
 
-.citation-link {
+.citation-chip {
   display: inline-flex;
   align-items: center;
   gap: var(--space-gutter-xs);
   padding: var(--space-gutter-xs) var(--space-gutter-sm);
   border-radius: var(--radius-default);
-  background-color: var(--color-surface-container-low);
+  background-color: var(--color-surface-container);
   border: 1px solid var(--color-primary);
   color: var(--color-primary);
-  text-decoration: none;
   font-family: var(--font-label);
   font-size: var(--text-label-md);
   line-height: var(--leading-label-md);
   font-weight: var(--weight-label-md);
+  cursor: pointer;
   transition: background-color var(--duration-state-change) var(--ease-state-change);
 
   &:hover {
     background-color: var(--color-surface-container-high);
+  }
+
+  &--selected {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+
+    .citation-title {
+      color: var(--color-on-primary);
+    }
+
+    &:hover {
+      background-color: var(--color-cyan-accent);
+    }
   }
 
   &:focus-visible {
@@ -335,16 +348,142 @@
   color: var(--color-on-surface);
 }
 
-.citation-meta {
+.citation-icon {
+  font-size: var(--text-label-lg);
+}
+
+.citation-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gutter-md);
+  padding: var(--space-gutter-lg);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-container);
+  border: 1px solid var(--color-primary);
+}
+
+.citation-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-gutter-sm);
+}
+
+.citation-panel-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gutter-xs);
+  min-width: 0;
+}
+
+.citation-panel-eyebrow {
   font-family: var(--font-mono);
   font-size: var(--text-label-sm);
   line-height: var(--leading-label-sm);
-  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-label-sm);
+  font-weight: var(--weight-label-sm);
   color: var(--color-primary);
 }
 
-.citation-icon {
+.citation-panel-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: var(--text-title-sm);
+  line-height: var(--leading-title-sm);
+  font-weight: var(--weight-title-sm);
+  color: var(--color-on-surface);
+}
+
+.citation-panel-close {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-default);
+  background-color: var(--color-surface-container-high);
+  border: 1px solid var(--color-outline-variant);
+  color: var(--color-on-surface);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-cyan-accent);
+    outline-offset: 2px;
+  }
+}
+
+.citation-panel-meta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gutter-xs);
+  padding: var(--space-gutter-sm);
+  border-radius: var(--radius-default);
+  background-color: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+}
+
+.citation-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.citation-meta-term {
+  font-family: var(--font-label);
+  font-size: var(--text-label-sm);
+  line-height: var(--leading-label-sm);
+  font-weight: var(--weight-label-sm);
+  color: var(--color-outline);
+}
+
+.citation-meta-value {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body-sm);
+  color: var(--color-on-surface);
+
+  &--mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-mono-md);
+    line-height: var(--leading-mono-md);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.citation-panel-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-gutter-xs);
+  width: 100%;
+  padding: var(--space-gutter-xs) var(--space-gutter-sm);
+  border-radius: var(--radius-default);
+  background-color: var(--color-cyan-accent-container);
+  border: 1px solid var(--color-primary);
+  color: var(--color-on-cyan-accent-container);
+  text-decoration: none;
+  font-family: var(--font-label);
   font-size: var(--text-label-lg);
+  line-height: var(--leading-label-lg);
+  font-weight: var(--weight-label-lg);
+  transition: background-color var(--duration-state-change) var(--ease-state-change);
+
+  &:hover {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-cyan-accent);
+    outline-offset: 2px;
+  }
 }
 
 .empty-state {

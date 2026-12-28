@@ -77,27 +77,21 @@
                     <ul class="citations-list">
                       @for (citation of parsed.citations; track citation.url) {
                         <li class="citation-item">
-                          <a
-                            class="citation-link"
-                            [href]="citation.url"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                          <button
+                            type="button"
+                            class="citation-chip"
+                            [class.citation-chip--selected]="isCitationSelected(citation)"
+                            [attr.aria-expanded]="isCitationSelected(citation)"
+                            (click)="toggleCitation(citation)"
                           >
                             <span class="citation-title">{{ citation.label }}</span>
-                            @if (citation.period) {
-                              <span class="citation-meta"
-                                >{{ citation.source }} · {{ citation.period }}</span
-                              >
-                            } @else {
-                              <span class="citation-meta">{{ citation.source }}</span>
-                            }
                             <span
                               class="material-symbols-outlined citation-icon"
                               aria-hidden="true"
                             >
-                              open_in_new
+                              description
                             </span>
-                          </a>
+                          </button>
                         </li>
                       }
                     </ul>
@@ -144,6 +138,50 @@
   </div>
 
   <aside class="chat-aside" aria-label="Painel do pipeline">
+    @if (selectedCitation(); as citation) {
+      <section class="citation-panel" aria-live="polite" aria-label="Detalhes da citação">
+        <header class="citation-panel-header">
+          <div class="citation-panel-heading">
+            <span class="citation-panel-eyebrow">DOCUMENTO CITADO</span>
+            <h2 class="citation-panel-title">{{ citation.label }}</h2>
+          </div>
+          <button
+            type="button"
+            class="citation-panel-close"
+            aria-label="Fechar painel de citação"
+            (click)="closeCitation()"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <dl class="citation-panel-meta">
+          <div class="citation-meta-row">
+            <dt class="citation-meta-term">Origem</dt>
+            <dd class="citation-meta-value">{{ citation.source }}</dd>
+          </div>
+          @if (citation.period) {
+            <div class="citation-meta-row">
+              <dt class="citation-meta-term">Data-base</dt>
+              <dd class="citation-meta-value citation-meta-value--mono">{{ citation.period }}</dd>
+            </div>
+          }
+        </dl>
+
+        <a
+          class="citation-panel-link"
+          [href]="citation.url"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Abrir fonte original</span>
+          <span class="material-symbols-outlined citation-icon" aria-hidden="true">
+            open_in_new
+          </span>
+        </a>
+      </section>
+    }
+
     <app-graph-panel />
   </aside>
 </div>

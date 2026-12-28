@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { GraphPanelComponent } from '../graph/graph-panel/graph-panel';
 import { ChatStore } from '../state/chat-store';
-import { parseAnswer, type ParsedAnswer } from '../state/citation';
+import { parseAnswer, type Citation, type ParsedAnswer } from '../state/citation';
 
 @Component({
   selector: 'app-chat',
@@ -12,6 +12,7 @@ import { parseAnswer, type ParsedAnswer } from '../state/citation';
 export class Chat {
   protected readonly store = inject(ChatStore);
   protected readonly draft = signal('');
+  protected readonly selectedCitation = signal<Citation | null>(null);
 
   protected readonly canSend = computed(
     () => this.draft().trim().length > 0 && !this.store.sending(),
@@ -46,5 +47,19 @@ export class Chat {
 
   protected parse(content: string): ParsedAnswer {
     return parseAnswer(content);
+  }
+
+  protected toggleCitation(citation: Citation): void {
+    this.selectedCitation.update((current) =>
+      current?.url === citation.url ? null : citation,
+    );
+  }
+
+  protected closeCitation(): void {
+    this.selectedCitation.set(null);
+  }
+
+  protected isCitationSelected(citation: Citation): boolean {
+    return this.selectedCitation()?.url === citation.url;
   }
 }

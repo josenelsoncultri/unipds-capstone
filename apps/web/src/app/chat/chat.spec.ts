@@ -151,10 +151,25 @@ describe('Chat', () => {
       'A receita líquida cresceu no período.',
     );
 
-    const link = compiled.querySelector('.citation-link') as HTMLAnchorElement;
+    const chip = compiled.querySelector('.citation-chip') as HTMLButtonElement;
+    expect(chip).toBeTruthy();
+    expect(chip.getAttribute('aria-expanded')).toBe('false');
+    chip.click();
+    fixture.detectChanges();
+
+    expect(chip.getAttribute('aria-expanded')).toBe('true');
+    const panel = compiled.querySelector('.citation-panel') as HTMLElement;
+    expect(panel).toBeTruthy();
+    expect(panel.textContent).toContain('Base local (CVM)');
+    expect(panel.textContent).toContain('2024Q4 (data-base 2024-12-31)');
+
+    const link = panel.querySelector('.citation-panel-link') as HTMLAnchorElement;
     expect(link).toBeTruthy();
     expect(link.href).toBe('https://dados.cvm.gov.br/petr4');
-    expect(link.textContent).toContain('Base local (CVM)');
-    expect(link.textContent).toContain('2024Q4 (data-base 2024-12-31)');
+
+    // Toggle fecha ao clicar novamente
+    chip.click();
+    fixture.detectChanges();
+    expect(compiled.querySelector('.citation-panel')).toBeNull();
   });
 });
