@@ -40,11 +40,47 @@ describe('Chat', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('header h1')?.textContent?.trim()).toBe('InvestIA');
-    expect(compiled.querySelector('[role="note"]')?.textContent).toContain('Conteúdo informativo:');
+    expect(compiled.querySelector('.chat-footer [role="note"]')?.textContent).toContain(
+      'Conteúdo informativo:',
+    );
     expect(compiled.querySelector('main[aria-label="Mensagens da conversa"]')).toBeTruthy();
     expect(compiled.querySelector('textarea#chat-input')).toBeTruthy();
     expect(compiled.querySelector('button[type="submit"]')?.textContent).toContain('Enviar');
     expect((compiled.querySelector('.chat__send') as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('renderiza faixa de disclaimer fixa entre o header e a lista de mensagens sem botão de fechar', async () => {
+    const storeStub = createStoreStub();
+    await TestBed.configureTestingModule({
+      imports: [Chat],
+      providers: [{ provide: ChatStore, useValue: storeStub }],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(Chat);
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const header = compiled.querySelector('header.chat-header');
+    const banner = compiled.querySelector('.disclaimer-banner');
+    const main = compiled.querySelector('main.chat-messages');
+
+    expect(banner).toBeTruthy();
+    expect(header?.nextElementSibling).toBe(banner);
+    expect(banner?.nextElementSibling).toBe(main);
+    expect(banner?.textContent?.trim()).toContain(
+      'Este assistente apresenta informações públicas, não recomendação de investimento.',
+    );
+    expect(banner?.querySelector('button')).toBeNull();
+
+    // Permanece visível durante streaming
+    storeStub.messagesSignal.set([
+      { id: 'msg-1', role: 'assistant', content: 'Analisando...', status: 'streaming' },
+    ]);
+    storeStub.sendingSignal.set(true);
+    fixture.detectChanges();
+    expect(compiled.querySelector('.disclaimer-banner')?.textContent?.trim()).toContain(
+      'Este assistente apresenta informações públicas, não recomendação de investimento.',
+    );
   });
 
   it('envia com Enter, não envia com Shift+Enter e desabilita botão enquanto enviando', async () => {
