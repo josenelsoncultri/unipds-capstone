@@ -4,8 +4,9 @@ import { fileURLToPath } from 'node:url';
 import { sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { createDb, type AgentDb } from '../db/client.js';
+import { isDemoMode } from '../demo.js';
 import { documentos, type NewDocumento } from '../db/schema.js';
-import { createVertexEmbeddings, type EmbeddingsClient } from '../embeddings/vertex.js';
+import { criarEmbeddingsReal, type EmbeddingsClient } from '../embeddings/vertex.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_DOCUMENTOS_DIR = path.resolve(HERE, '../../../corpus/data/documentos');
@@ -93,7 +94,11 @@ export async function seedDocumentos(options: SeedOptions = {}): Promise<number>
     return 0;
   }
 
-  const embeddings = options.embeddings ?? createVertexEmbeddings();
+  if (!options.embeddings && isDemoMode()) {
+    throw new Error('Seed real não pode ser executado em modo DEMO=true.');
+  }
+
+  const embeddings = options.embeddings ?? criarEmbeddingsReal();
   const batchSize = options.batchSize ?? EMBEDDING_BATCH_SIZE;
   const ownDb = options.db ? undefined : createDb();
   const db = options.db ?? ownDb!.db;

@@ -1,4 +1,5 @@
 export * from './answer/format-resposta.js';
+export * from './demo.js';
 export * from './db/schema.js';
 export * from './db/client.js';
 export * from './db/retrieve-similar.js';

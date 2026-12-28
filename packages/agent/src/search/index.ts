@@ -1,3 +1,4 @@
+import { isDemoMode } from '../demo.js';
 import { makeDemoFetchPage, makeDemoSearchProvider } from './demo.js';
 import { buscarPagina } from './fetch-page.js';
 import { makeGoogleCustomSearchProvider } from './google-custom-search.js';
@@ -22,10 +23,6 @@ export {
 } from './resilience.js';
 
 const DEFAULT_PROVIDER = 'serper';
-
-function isDemoMode(): boolean {
-  return process.env.DEMO?.trim().toLowerCase() === 'true';
-}
 
 function requireEnv(name: string, provider: string): string {
   const value = process.env[name]?.trim();

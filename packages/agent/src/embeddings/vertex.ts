@@ -1,4 +1,5 @@
 import { GoogleAuth } from 'google-auth-library';
+import { isDemoMode } from '../demo.js';
 
 export interface EmbeddingsClient {
   embedDocuments(texts: string[]): Promise<number[][]>;
@@ -94,4 +95,29 @@ export function createVertexEmbeddings(options: VertexEmbeddingsOptions = {}): E
       });
     },
   };
+}
+
+/**
+ * Cria o cliente real de embeddings em lote da Vertex AI (usado pelo seed real).
+ * Nunca retorna vetores fake e nunca deve ser usado em modo DEMO.
+ */
+export function criarEmbeddingsReal(options: VertexEmbeddingsOptions = {}): EmbeddingsClient {
+  return createVertexEmbeddings(options);
+}
+
+/**
+ * Cria o cliente de embeddings respeitando o modo DEMO:
+ * quando `DEMO=true`, devolve vetores de zeros sem exigir variáveis de ambiente ou chamadas de rede.
+ */
+export function criarEmbeddings(options: VertexEmbeddingsOptions = {}): EmbeddingsClient {
+  if (isDemoMode()) {
+    const dimensions = options.outputDimensionality ?? DEFAULT_EMBEDDING_DIMENSIONS;
+    return {
+      async embedDocuments(texts: string[]): Promise<number[][]> {
+        return texts.map(() => new Array<number>(dimensions).fill(0));
+      },
+    };
+  }
+
+  return criarEmbeddingsReal(options);
 }

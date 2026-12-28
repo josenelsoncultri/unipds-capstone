@@ -1,7 +1,13 @@
 import { ChatVertexAI } from '@langchain/google-vertexai';
 import { createDb } from './db/client.js';
 import { retrieveSimilar } from './db/retrieve-similar.js';
-import { createVertexEmbeddings } from './embeddings/vertex.js';
+import {
+  criarAnswerLlmDemo,
+  criarBuscarDemo,
+  criarGradeLlmDemo,
+  isDemoMode,
+} from './demo.js';
+import { criarEmbeddings } from './embeddings/vertex.js';
 import { buildGraph, type ResearchGraph } from './graph.js';
 import type { AnswerLlm } from './nodes/answer.js';
 import type { GradeLlm, GradeResult } from './nodes/grade.js';
@@ -62,14 +68,28 @@ export function createAnswerLlm(options: VertexChatOptions = {}): AnswerLlm {
 }
 
 /**
- * Constrói uma nova instância do grafo real conectada a Postgres (pgvector), Vertex AI e busca web.
+ * Constrói uma nova instância do grafo.
+ * Em modo `DEMO=true`, usa fixtures locais para embeddings, busca vetorial, grade, answer e busca web
+ * sem conectar em Postgres ou Vertex AI.
  */
 export function createDefaultGraph(): ResearchGraph {
+  const embeddings = criarEmbeddings();
+  const searchProvider = criarSearchProvider();
+
+  if (isDemoMode()) {
+    return buildGraph({
+      embeddings,
+      retrieveSimilar: criarBuscarDemo(),
+      gradeLlm: criarGradeLlmDemo(),
+      searchProvider,
+      insertWebDocs: async () => undefined,
+      answerLlm: criarAnswerLlmDemo(),
+    });
+  }
+
   const { db } = createDb();
-  const embeddings = createVertexEmbeddings();
   const gradeLlm = createGradeLlm();
   const answerLlm = createAnswerLlm();
-  const searchProvider = criarSearchProvider();
 
   return buildGraph({
     embeddings,
