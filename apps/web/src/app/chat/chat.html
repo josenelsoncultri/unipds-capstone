@@ -16,23 +16,95 @@
     </div>
   </header>
 
-  <main class="chat-messages" aria-label="Mensagens da conversa">
-    <div class="chat-messages-inner">
-      <section class="empty-state" aria-label="Conversa vazia">
-        <div class="empty-state-icon" aria-hidden="true">
-          <span class="material-symbols-outlined">forum</span>
-        </div>
-        <h2 class="empty-state-title">Comece uma consulta</h2>
-        <p class="empty-state-description">
-          Faça uma pergunta sobre alocação, Tesouro Direto, FIIs ou cenários do Copom para iniciar
-          uma análise fundamentada.
-        </p>
-      </section>
+  <main class="chat-messages chat__messages" aria-label="Mensagens da conversa">
+    <div
+      class="chat-messages-inner"
+      [class.chat-messages-inner--has-messages]="store.messages().length > 0"
+    >
+      @if (store.messages().length === 0) {
+        <section class="empty-state" aria-label="Conversa vazia">
+          <div class="empty-state-icon" aria-hidden="true">
+            <span class="material-symbols-outlined">forum</span>
+          </div>
+          <h2 class="empty-state-title">Comece uma consulta</h2>
+          <p class="empty-state-description">
+            Faça uma pergunta sobre alocação, Tesouro Direto, FIIs ou cenários do Copom para iniciar
+            uma análise fundamentada.
+          </p>
+        </section>
+      } @else {
+        @for (message of store.messages(); track message.id) {
+          @if (message.role === 'user') {
+            <article class="message message--user">
+              <div class="message-bubble message-bubble--user">
+                <p class="message-text">{{ message.content }}</p>
+              </div>
+            </article>
+          } @else {
+            @let parsed = parse(message.content);
+            <article
+              class="message message--assistant"
+              [class.message--error]="message.status === 'error'"
+            >
+              <div class="assistant-avatar" aria-hidden="true">
+                <span class="material-symbols-outlined assistant-avatar-icon">smart_toy</span>
+              </div>
+              <div class="message-bubble message-bubble--assistant">
+                <div class="assistant-header">
+                  <span class="assistant-name">Consultor InvestIA</span>
+                  @if (message.status === 'pending' || message.status === 'streaming') {
+                    <span class="assistant-status">Digitando...</span>
+                  }
+                </div>
+
+                @if (message.status === 'pending' && !parsed.body) {
+                  <p class="message-text message-text--pending">Consultando fontes...</p>
+                } @else {
+                  <p class="message-text">{{ parsed.body }}@if (message.status === 'streaming') {<span aria-hidden="true" class="typing-cursor"></span>}</p>
+                }
+
+                @if (parsed.citations.length > 0) {
+                  <div class="citations" role="group" aria-label="Citações da resposta">
+                    <span class="citations-label">Fontes:</span>
+                    <ul class="citations-list">
+                      @for (citation of parsed.citations; track citation.url) {
+                        <li class="citation-item">
+                          <a
+                            class="citation-link"
+                            [href]="citation.url"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <span class="citation-title">{{ citation.label }}</span>
+                            @if (citation.period) {
+                              <span class="citation-meta"
+                                >{{ citation.source }} · {{ citation.period }}</span
+                              >
+                            } @else {
+                              <span class="citation-meta">{{ citation.source }}</span>
+                            }
+                            <span
+                              class="material-symbols-outlined citation-icon"
+                              aria-hidden="true"
+                            >
+                              open_in_new
+                            </span>
+                          </a>
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                }
+              </div>
+            </article>
+          }
+        }
+      }
     </div>
   </main>
 
   <footer class="chat-footer">
-    <form class="chat-composer-form">
+    <form class="chat-composer-form" (submit)="onSubmit($event)">
       <div class="composer-box">
         <label for="chat-input" class="sr-only">Digite sua dúvida sobre investimentos</label>
         <textarea
@@ -40,8 +112,11 @@
           class="composer-input"
           rows="1"
           placeholder="Pergunte sobre alocação, Tesouro Direto, FIIs ou cenários do Copom..."
+          [value]="draft()"
+          (input)="onInput($event)"
+          (keydown)="onKeydown($event)"
         ></textarea>
-        <button type="submit" class="send-button">
+        <button type="submit" class="send-button chat__send" [disabled]="!canSend()">
           <span>Enviar</span>
           <span class="material-symbols-outlined send-button-icon" aria-hidden="true">
             arrow_upward
