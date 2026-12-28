@@ -111,11 +111,7 @@ export class ChatStore {
     }
   }
 
-  private revealWordByWord(
-    messageId: string,
-    text: string,
-    signal: AbortSignal,
-  ): Promise<void> {
+  private revealWordByWord(messageId: string, text: string, signal: AbortSignal): Promise<void> {
     const tokens = tokenize(text);
     if (tokens.length === 0) {
       return Promise.resolve();

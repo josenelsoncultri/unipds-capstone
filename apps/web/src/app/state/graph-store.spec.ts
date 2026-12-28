@@ -61,9 +61,7 @@ describe('GraphStore', () => {
 
     store.start();
 
-    expect(store.steps()).toEqual([
-      { node: 'retrieve', status: 'running', startedAt: Date.now() },
-    ]);
+    expect(store.steps()).toEqual([{ node: 'retrieve', status: 'running', startedAt: Date.now() }]);
     expect(store.activeNode()).toBe('retrieve');
     expect(store.iterations()).toBe(0);
   });

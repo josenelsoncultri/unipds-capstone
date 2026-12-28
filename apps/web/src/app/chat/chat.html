@@ -1,35 +1,35 @@
 <div class="chat-layout">
   <div class="chat-shell">
-  <header class="chat-header">
-    <div class="wordmark">
-      <div class="wordmark-avatar" aria-hidden="true">
-        <span class="material-symbols-outlined wordmark-icon">candlestick_chart</span>
-      </div>
-      <div class="wordmark-text">
-        <div class="wordmark-title-row">
-          <h1 class="wordmark-title">InvestIA</h1>
-          <span class="wordmark-badge">RAG Financeiro</span>
+    <header class="chat-header">
+      <div class="wordmark">
+        <div class="wordmark-avatar" aria-hidden="true">
+          <span class="material-symbols-outlined wordmark-icon">candlestick_chart</span>
         </div>
-        <p class="wordmark-subtitle">
-          Consultor de investimentos fundamentado em fontes BCB, CVM e Tesouro
-        </p>
+        <div class="wordmark-text">
+          <div class="wordmark-title-row">
+            <h1 class="wordmark-title">InvestIA</h1>
+            <span class="wordmark-badge">RAG Financeiro</span>
+          </div>
+          <p class="wordmark-subtitle">
+            Consultor de investimentos fundamentado em fontes BCB, CVM e Tesouro
+          </p>
+        </div>
       </div>
+    </header>
+
+    <div class="disclaimer-banner" role="note" aria-label="Aviso regulatório">
+      <span class="material-symbols-outlined disclaimer-icon" aria-hidden="true">info</span>
+      <p class="disclaimer-text">
+        Este assistente apresenta informações públicas, não recomendação de investimento.
+      </p>
     </div>
-  </header>
 
-  <div class="disclaimer-banner" role="note" aria-label="Aviso regulatório">
-    <span class="material-symbols-outlined disclaimer-icon" aria-hidden="true">info</span>
-    <p class="disclaimer-text">
-      Este assistente apresenta informações públicas, não recomendação de investimento.
-    </p>
-  </div>
-
-  <main class="chat-messages chat__messages" aria-label="Mensagens da conversa">
-    <div
-      class="chat-messages-inner"
-      [class.chat-messages-inner--has-messages]="store.messages().length > 0"
-    >
-      @if (store.messages().length === 0) {
+    <main class="chat-messages chat__messages" aria-label="Mensagens da conversa">
+      <div
+        class="chat-messages-inner"
+        [class.chat-messages-inner--has-messages]="store.messages().length > 0"
+      >
+        @if (store.messages().length === 0) {
         <section class="empty-state" aria-label="Conversa vazia">
           <div class="empty-state-icon" aria-hidden="true">
             <span class="material-symbols-outlined">forum</span>
@@ -40,146 +40,143 @@
             uma análise fundamentada.
           </p>
         </section>
-      } @else {
-        @for (message of store.messages(); track message.id) {
-          @if (message.role === 'user') {
-            <article class="message message--user">
-              <div class="message-bubble message-bubble--user">
-                <p class="message-text">{{ message.content }}</p>
-              </div>
-            </article>
-          } @else {
-            @let parsed = parse(message.content);
-            <article
-              class="message message--assistant"
-              [class.message--error]="message.status === 'error'"
-            >
-              <div class="assistant-avatar" aria-hidden="true">
-                <span class="material-symbols-outlined assistant-avatar-icon">smart_toy</span>
-              </div>
-              <div class="message-bubble message-bubble--assistant">
-                <div class="assistant-header">
-                  <span class="assistant-name">Consultor InvestIA</span>
-                  @if (message.status === 'pending' || message.status === 'streaming') {
-                    <span class="assistant-status">Digitando...</span>
-                  }
-                </div>
+        } @else { @for (message of store.messages(); track message.id) { @if (message.role ===
+        'user') {
+        <article class="message message--user">
+          <div class="message-bubble message-bubble--user">
+            <p class="message-text">{{ message.content }}</p>
+          </div>
+        </article>
+        } @else { @let parsed = parse(message.content);
+        <article
+          class="message message--assistant"
+          [class.message--error]="message.status === 'error'"
+        >
+          <div class="assistant-avatar" aria-hidden="true">
+            <span class="material-symbols-outlined assistant-avatar-icon">smart_toy</span>
+          </div>
+          <div class="message-bubble message-bubble--assistant">
+            <div class="assistant-header">
+              <span class="assistant-name">Consultor InvestIA</span>
+              @if (message.status === 'pending' || message.status === 'streaming') {
+              <span class="assistant-status">Digitando...</span>
+              }
+            </div>
 
-                @if (message.status === 'pending' && !parsed.body) {
-                  <p class="message-text message-text--pending">Consultando fontes...</p>
-                } @else {
-                  <p class="message-text">{{ parsed.body }}@if (message.status === 'streaming') {<span aria-hidden="true" class="typing-cursor"></span>}</p>
+            @if (message.status === 'pending' && !parsed.body) {
+            <p class="message-text message-text--pending">Consultando fontes...</p>
+            } @else {
+            <p class="message-text">
+              {{ parsed.body }}@if (message.status === 'streaming') {<span
+                aria-hidden="true"
+                class="typing-cursor"
+              ></span
+              >}
+            </p>
+            } @if (parsed.citations.length > 0) {
+            <div class="citations" role="group" aria-label="Citações da resposta">
+              <span class="citations-label">Fontes:</span>
+              <ul class="citations-list">
+                @for (citation of parsed.citations; track citation.url) {
+                <li class="citation-item">
+                  <button
+                    type="button"
+                    class="citation-chip"
+                    [class.citation-chip--selected]="isCitationSelected(citation)"
+                    [attr.aria-expanded]="isCitationSelected(citation)"
+                    (click)="toggleCitation(citation)"
+                  >
+                    <span class="citation-title">{{ citation.label }}</span>
+                    <span class="material-symbols-outlined citation-icon" aria-hidden="true">
+                      description
+                    </span>
+                  </button>
+                </li>
                 }
-
-                @if (parsed.citations.length > 0) {
-                  <div class="citations" role="group" aria-label="Citações da resposta">
-                    <span class="citations-label">Fontes:</span>
-                    <ul class="citations-list">
-                      @for (citation of parsed.citations; track citation.url) {
-                        <li class="citation-item">
-                          <button
-                            type="button"
-                            class="citation-chip"
-                            [class.citation-chip--selected]="isCitationSelected(citation)"
-                            [attr.aria-expanded]="isCitationSelected(citation)"
-                            (click)="toggleCitation(citation)"
-                          >
-                            <span class="citation-title">{{ citation.label }}</span>
-                            <span
-                              class="material-symbols-outlined citation-icon"
-                              aria-hidden="true"
-                            >
-                              description
-                            </span>
-                          </button>
-                        </li>
-                      }
-                    </ul>
-                  </div>
-                }
-              </div>
-            </article>
-          }
-        }
-      }
-    </div>
-  </main>
-
-  <footer class="chat-footer">
-    <form class="chat-composer-form" (submit)="onSubmit($event)">
-      <div class="composer-box">
-        <label for="chat-input" class="sr-only">Digite sua dúvida sobre investimentos</label>
-        <textarea
-          id="chat-input"
-          class="composer-input"
-          rows="1"
-          placeholder="Pergunte sobre alocação, Tesouro Direto, FIIs ou cenários do Copom..."
-          [value]="draft()"
-          (input)="onInput($event)"
-          (keydown)="onKeydown($event)"
-        ></textarea>
-        <button type="submit" class="send-button chat__send" [disabled]="!canSend()">
-          <span>Enviar</span>
-          <span class="material-symbols-outlined send-button-icon" aria-hidden="true">
-            arrow_upward
-          </span>
-        </button>
+              </ul>
+            </div>
+            }
+          </div>
+        </article>
+        } } }
       </div>
+    </main>
 
-      <div class="disclaimer" role="note">
-        <span class="material-symbols-outlined disclaimer-icon" aria-hidden="true">info</span>
-        <p class="disclaimer-text">
-          <span class="disclaimer-prefix">Conteúdo informativo:</span>
-          análises educativas; não constituem recomendação de compra ou venda de ativos.
-        </p>
-      </div>
-    </form>
-  </footer>
+    <footer class="chat-footer">
+      <form class="chat-composer-form" (submit)="onSubmit($event)">
+        <div class="composer-box">
+          <label for="chat-input" class="sr-only">Digite sua dúvida sobre investimentos</label>
+          <textarea
+            id="chat-input"
+            class="composer-input"
+            rows="1"
+            placeholder="Pergunte sobre alocação, Tesouro Direto, FIIs ou cenários do Copom..."
+            [value]="draft()"
+            (input)="onInput($event)"
+            (keydown)="onKeydown($event)"
+          ></textarea>
+          <button type="submit" class="send-button chat__send" [disabled]="!canSend()">
+            <span>Enviar</span>
+            <span class="material-symbols-outlined send-button-icon" aria-hidden="true">
+              arrow_upward
+            </span>
+          </button>
+        </div>
+
+        <div class="disclaimer" role="note">
+          <span class="material-symbols-outlined disclaimer-icon" aria-hidden="true">info</span>
+          <p class="disclaimer-text">
+            <span class="disclaimer-prefix">Conteúdo informativo:</span>
+            análises educativas; não constituem recomendação de compra ou venda de ativos.
+          </p>
+        </div>
+      </form>
+    </footer>
   </div>
 
   <aside class="chat-aside" aria-label="Painel do pipeline">
     @if (selectedCitation(); as citation) {
-      <section class="citation-panel" aria-live="polite" aria-label="Detalhes da citação">
-        <header class="citation-panel-header">
-          <div class="citation-panel-heading">
-            <span class="citation-panel-eyebrow">DOCUMENTO CITADO</span>
-            <h2 class="citation-panel-title">{{ citation.label }}</h2>
-          </div>
-          <button
-            type="button"
-            class="citation-panel-close"
-            aria-label="Fechar painel de citação"
-            (click)="closeCitation()"
-          >
-            <span class="material-symbols-outlined" aria-hidden="true">close</span>
-          </button>
-        </header>
-
-        <dl class="citation-panel-meta">
-          <div class="citation-meta-row">
-            <dt class="citation-meta-term">Origem</dt>
-            <dd class="citation-meta-value">{{ citation.source }}</dd>
-          </div>
-          @if (citation.period) {
-            <div class="citation-meta-row">
-              <dt class="citation-meta-term">Data-base</dt>
-              <dd class="citation-meta-value citation-meta-value--mono">{{ citation.period }}</dd>
-            </div>
-          }
-        </dl>
-
-        <a
-          class="citation-panel-link"
-          [href]="citation.url"
-          target="_blank"
-          rel="noopener noreferrer"
+    <section class="citation-panel" aria-live="polite" aria-label="Detalhes da citação">
+      <header class="citation-panel-header">
+        <div class="citation-panel-heading">
+          <span class="citation-panel-eyebrow">DOCUMENTO CITADO</span>
+          <h2 class="citation-panel-title">{{ citation.label }}</h2>
+        </div>
+        <button
+          type="button"
+          class="citation-panel-close"
+          aria-label="Fechar painel de citação"
+          (click)="closeCitation()"
         >
-          <span>Abrir fonte original</span>
-          <span class="material-symbols-outlined citation-icon" aria-hidden="true">
-            open_in_new
-          </span>
-        </a>
-      </section>
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <dl class="citation-panel-meta">
+        <div class="citation-meta-row">
+          <dt class="citation-meta-term">Origem</dt>
+          <dd class="citation-meta-value">{{ citation.source }}</dd>
+        </div>
+        @if (citation.period) {
+        <div class="citation-meta-row">
+          <dt class="citation-meta-term">Data-base</dt>
+          <dd class="citation-meta-value citation-meta-value--mono">{{ citation.period }}</dd>
+        </div>
+        }
+      </dl>
+
+      <a
+        class="citation-panel-link"
+        [href]="citation.url"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>Abrir fonte original</span>
+        <span class="material-symbols-outlined citation-icon" aria-hidden="true">
+          open_in_new
+        </span>
+      </a>
+    </section>
     }
 
     <app-graph-panel />

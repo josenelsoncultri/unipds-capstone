@@ -1,12 +1,7 @@
 import { ChatVertexAI } from '@langchain/google-vertexai';
 import { createDb } from './db/client.js';
 import { retrieveSimilar } from './db/retrieve-similar.js';
-import {
-  criarAnswerLlmDemo,
-  criarBuscarDemo,
-  criarGradeLlmDemo,
-  isDemoMode,
-} from './demo.js';
+import { criarAnswerLlmDemo, criarBuscarDemo, criarGradeLlmDemo, isDemoMode } from './demo.js';
 import { criarEmbeddings } from './embeddings/vertex.js';
 import { buildGraph, type ResearchGraph } from './graph.js';
 import type { AnswerLlm } from './nodes/answer.js';

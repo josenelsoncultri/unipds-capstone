@@ -8,7 +8,7 @@ describe('Chat', () => {
   const createStoreStub = (messages: ChatMessage[] = [], sending = false) => {
     const messagesSignal = signal<ChatMessage[]>(messages);
     const sendingSignal = signal(sending);
-    const send = vi.fn(async (_question: string) => {});
+    const send = vi.fn<(question: string) => Promise<void>>(async () => {});
     return {
       messages: messagesSignal.asReadonly(),
       sending: sendingSignal.asReadonly(),
@@ -93,7 +93,9 @@ describe('Chat', () => {
     const fixture = TestBed.createComponent(Chat);
     fixture.detectChanges();
 
-    const textarea = fixture.nativeElement.querySelector('textarea#chat-input') as HTMLTextAreaElement;
+    const textarea = fixture.nativeElement.querySelector(
+      'textarea#chat-input',
+    ) as HTMLTextAreaElement;
     const button = fixture.nativeElement.querySelector('.chat__send') as HTMLButtonElement;
 
     textarea.value = 'Qual o lucro da PETR4?';
@@ -147,9 +149,9 @@ describe('Chat', () => {
     expect(compiled.querySelector('.chat__messages .message--user')?.textContent).toContain(
       'Receita PETR4',
     );
-    expect(compiled.querySelector('.chat__messages .message--assistant .message-text')?.textContent).toContain(
-      'A receita líquida cresceu no período.',
-    );
+    expect(
+      compiled.querySelector('.chat__messages .message--assistant .message-text')?.textContent,
+    ).toContain('A receita líquida cresceu no período.');
 
     const chip = compiled.querySelector('.citation-chip') as HTMLButtonElement;
     expect(chip).toBeTruthy();

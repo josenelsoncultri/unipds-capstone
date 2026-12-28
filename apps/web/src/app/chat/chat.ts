@@ -50,9 +50,7 @@ export class Chat {
   }
 
   protected toggleCitation(citation: Citation): void {
-    this.selectedCitation.update((current) =>
-      current?.url === citation.url ? null : citation,
-    );
+    this.selectedCitation.update((current) => (current?.url === citation.url ? null : citation));
   }
 
   protected closeCitation(): void {

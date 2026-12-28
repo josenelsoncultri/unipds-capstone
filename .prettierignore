@@ -10,3 +10,6 @@ pnpm-lock.yaml
 
 # Gerado automaticamente pelo drizzle-kit (`pnpm db:generate`)
 packages/agent/drizzle
+
+# Snapshots temporários gerados pelo MCP do Playwright
+.playwright-mcp

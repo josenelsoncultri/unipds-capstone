@@ -56,7 +56,7 @@ export function criarGradeLlmDemo(): GradeLlm {
   return {
     withStructuredOutput() {
       return {
-        async invoke(_input: string): Promise<GradeResult> {
+        async invoke(): Promise<GradeResult> {
           return {
             sufficient: true,
             missingAspects: [],
@@ -72,7 +72,7 @@ export function criarGradeLlmDemo(): GradeLlm {
  */
 export function criarAnswerLlmDemo(): AnswerLlm {
   return {
-    async invoke(_input: string): Promise<string> {
+    async invoke(): Promise<string> {
       return DEMO_ANSWER_TEXT;
     },
   };

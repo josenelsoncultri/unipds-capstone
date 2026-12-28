@@ -1,12 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ChatService, type ChatStreamEvent } from '../api/chat.service';
-import {
-  ChatStore,
-  DEFAULT_ERROR_MESSAGE,
-  STREAM_WORD_DELAY_MS,
-  tokenize,
-} from './chat-store';
+import { ChatStore, DEFAULT_ERROR_MESSAGE, STREAM_WORD_DELAY_MS, tokenize } from './chat-store';
 
 async function* mockEvents(events: ChatStreamEvent[]): AsyncGenerator<ChatStreamEvent> {
   for (const event of events) {

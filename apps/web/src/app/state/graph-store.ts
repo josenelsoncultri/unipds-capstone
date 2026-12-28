@@ -79,7 +79,8 @@ export class GraphStore {
         node: event.node,
         status: 'done',
         startedAt: previousStartedAt,
-        durationMs: previousStartedAt !== undefined ? Math.max(0, now - previousStartedAt) : undefined,
+        durationMs:
+          previousStartedAt !== undefined ? Math.max(0, now - previousStartedAt) : undefined,
         event,
       };
 

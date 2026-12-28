@@ -5,72 +5,70 @@
       <p class="graph-panel-subtitle">Transições do grafo em tempo real</p>
     </div>
     @if (store.iterations() > 0) {
-      <span class="iterations-badge">
-        {{ store.iterations() }} {{ store.iterations() === 1 ? 'iteração' : 'iterações' }}
-      </span>
+    <span class="iterations-badge">
+      {{ store.iterations() }} {{ store.iterations() === 1 ? 'iteração' : 'iterações' }}
+    </span>
     }
   </header>
 
   @if (hasWebSearch()) {
-    <div class="fallback-banner" role="status">
-      <span class="material-symbols-outlined fallback-banner-icon" aria-hidden="true">
-        travel_explore
-      </span>
-      <p class="fallback-banner-text">
-        <strong class="fallback-banner-title">Contexto local insuficiente.</strong>
-        O grafo acionou busca na web para complementar as fontes antes de responder.
-      </p>
-    </div>
-  }
-
-  @if (store.steps().length === 0) {
-    <div class="graph-empty">
-      <span class="material-symbols-outlined graph-empty-icon" aria-hidden="true">
-        account_tree
-      </span>
-      <p class="graph-empty-text">
-        Envie uma pergunta para acompanhar cada etapa da execução do agente.
-      </p>
-    </div>
+  <div class="fallback-banner" role="status">
+    <span class="material-symbols-outlined fallback-banner-icon" aria-hidden="true">
+      travel_explore
+    </span>
+    <p class="fallback-banner-text">
+      <strong class="fallback-banner-title">Contexto local insuficiente.</strong>
+      O grafo acionou busca na web para complementar as fontes antes de responder.
+    </p>
+  </div>
+  } @if (store.steps().length === 0) {
+  <div class="graph-empty">
+    <span class="material-symbols-outlined graph-empty-icon" aria-hidden="true">
+      account_tree
+    </span>
+    <p class="graph-empty-text">
+      Envie uma pergunta para acompanhar cada etapa da execução do agente.
+    </p>
+  </div>
   } @else {
-    <ol class="timeline" aria-label="Etapas do pipeline de raciocínio">
-      @for (step of store.steps(); track $index; let last = $last) {
-        <li
-          class="timeline-item"
-          [class.timeline-item--running]="step.status === 'running'"
-          [class.timeline-item--done]="step.status === 'done'"
-          [class.timeline-item--last]="last"
-        >
-          <div class="timeline-rail" aria-hidden="true">
-            <span class="timeline-marker">
-              @if (step.status === 'running') {
-                <span class="timeline-spinner"></span>
-              } @else {
-                <span class="material-symbols-outlined timeline-check">check</span>
-              }
-            </span>
-            @if (!last) {
-              <span class="timeline-line"></span>
-            }
-          </div>
+  <ol class="timeline" aria-label="Etapas do pipeline de raciocínio">
+    @for (step of store.steps(); track $index; let last = $last) {
+    <li
+      class="timeline-item"
+      [class.timeline-item--running]="step.status === 'running'"
+      [class.timeline-item--done]="step.status === 'done'"
+      [class.timeline-item--last]="last"
+    >
+      <div class="timeline-rail" aria-hidden="true">
+        <span class="timeline-marker">
+          @if (step.status === 'running') {
+          <span class="timeline-spinner"></span>
+          } @else {
+          <span class="material-symbols-outlined timeline-check">check</span>
+          }
+        </span>
+        @if (!last) {
+        <span class="timeline-line"></span>
+        }
+      </div>
 
-          <article class="step-card">
-            <div class="step-card-header">
-              <h3 class="step-title">{{ labelFor(step.node) }}</h3>
-              <span class="step-badge">
-                {{ step.status === 'running' ? 'Em execução' : 'Concluído' }}
-              </span>
-            </div>
+      <article class="step-card">
+        <div class="step-card-header">
+          <h3 class="step-title">{{ labelFor(step.node) }}</h3>
+          <span class="step-badge">
+            {{ step.status === 'running' ? 'Em execução' : 'Concluído' }}
+          </span>
+        </div>
 
-            <p class="step-description">{{ descriptionFor(step) }}</p>
+        <p class="step-description">{{ descriptionFor(step) }}</p>
 
-            <footer class="step-card-footer">
-              <span class="step-duration-label">Duração</span>
-              <span class="step-duration-value">{{ durationFor(step) }}</span>
-            </footer>
-          </article>
-        </li>
-      }
-    </ol>
+        <footer class="step-card-footer">
+          <span class="step-duration-label">Duração</span>
+          <span class="step-duration-value">{{ durationFor(step) }}</span>
+        </footer>
+      </article>
+    </li>
+    }
+  </ol>
   }
 </section>

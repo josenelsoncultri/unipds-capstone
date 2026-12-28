@@ -123,8 +123,8 @@ describe('ChatService', () => {
     );
 
     const consume = async () => {
-      for await (const _event of service.ask('PETR4')) {
-        // noop
+      for await (const event of service.ask('PETR4')) {
+        void event;
       }
     };
 
