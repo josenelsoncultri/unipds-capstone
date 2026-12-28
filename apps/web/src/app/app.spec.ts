@@ -1,10 +1,13 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
+import { routes } from './app.routes';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [provideRouter(routes)],
     }).compileComponents();
   });
 
@@ -14,8 +17,10 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('renderiza a casca estática do chat', () => {
+  it('renderiza a casca estática do chat na rota padrão', async () => {
+    const router = TestBed.inject(Router);
     const fixture = TestBed.createComponent(App);
+    await router.navigateByUrl('/');
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;

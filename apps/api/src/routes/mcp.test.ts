@@ -1,5 +1,9 @@
+import type { GraphRunnable } from '@hero/mcp-server';
 import { describe, expect, it, vi } from 'vitest';
-import { build, type SharedGraph } from '../app.js';
+import { build } from '../app.js';
+import type { GraphLike } from './chat.js';
+
+type SharedGraph = GraphLike & GraphRunnable;
 
 function parseMcpResponse(body: string): Record<string, unknown> {
   const trimmed = body.trim();
@@ -26,7 +30,7 @@ const MCP_HEADERS = {
 
 describe('/api/mcp (gateway Streamable HTTP)', () => {
   it('responde 405 em GET e DELETE /api/mcp', async () => {
-    const app = build({ getGraph: vi.fn() });
+    const app = build({ getMcpGraph: vi.fn() });
 
     const getRes = await app.inject({ method: 'GET', url: '/api/mcp' });
     expect(getRes.statusCode).toBe(405);
@@ -60,7 +64,7 @@ describe('/api/mcp (gateway Streamable HTTP)', () => {
       return instance;
     };
 
-    const app = build({ getGraph: sharedGetGraph });
+    const app = build({ getChatGraph: sharedGetGraph, getMcpGraph: sharedGetGraph });
 
     // Nenhuma instância construída antes da primeira requisição.
     expect(buildCount).toBe(0);

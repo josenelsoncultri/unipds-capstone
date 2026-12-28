@@ -14,9 +14,9 @@ function parseSseEvents(payload: string): ChatEvent[] {
 describe('POST /api/chat', () => {
   it('rejeita requisição inválida com 400 e application/problem+json', async () => {
     const app = build({
-      graph: {
+      getChatGraph: () => ({
         async *stream() {},
-      },
+      }),
     });
 
     const response = await app.inject({
@@ -74,7 +74,7 @@ describe('POST /api/chat', () => {
       },
     };
 
-    const app = build({ graph: fakeGraph });
+    const app = build({ getChatGraph: () => fakeGraph });
     const response = await app.inject({
       method: 'POST',
       url: '/api/chat',
@@ -126,7 +126,7 @@ describe('POST /api/chat', () => {
       },
     };
 
-    const app = build({ graph: failingGraph });
+    const app = build({ getChatGraph: () => failingGraph });
     const response = await app.inject({
       method: 'POST',
       url: '/api/chat',

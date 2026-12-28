@@ -8,18 +8,17 @@ export interface GraphLike {
   }): AsyncIterable<Record<string, unknown>> | Promise<AsyncIterable<Record<string, unknown>>>;
 }
 
+export type GetGraph = () => GraphLike | Promise<GraphLike>;
+
 export interface ChatRouteOptions {
-  graph?: GraphLike;
-  getGraph?: () => GraphLike | Promise<GraphLike>;
+  getGraph?: GetGraph;
 }
 
-const chatRoute: FastifyPluginAsync<ChatRouteOptions> = async (app, { graph, getGraph }) => {
+const chatRoute: FastifyPluginAsync<ChatRouteOptions> = async (app, { getGraph }) => {
   app.post('/chat', async (request, reply) => {
     const body = chatRequestSchema.parse(request.body);
 
-    const activeGraph = graph ?? (getGraph ? await getGraph() : undefined);
-
-    if (!activeGraph) {
+    if (!getGraph) {
       return reply.code(503).type('application/problem+json').send({
         type: 'about:blank',
         title: 'Serviço indisponível',
@@ -27,6 +26,8 @@ const chatRoute: FastifyPluginAsync<ChatRouteOptions> = async (app, { graph, get
         detail: 'Grafo de pesquisa não configurado nesta instância da API.',
       });
     }
+
+    const activeGraph = await getGraph();
 
     reply.hijack();
     reply.raw.writeHead(200, {
