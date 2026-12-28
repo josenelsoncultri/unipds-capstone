@@ -1,0 +1,680 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consultor de Investimentos — InvestIA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4CD7F6',
+        'on-primary': '#003640',
+        'primary-container': '#06B6D4',
+        'on-primary-container': '#00424F',
+        'secondary': '#9DDF2E',
+        'on-secondary': '#213600',
+        'secondary-container': '#83C300',
+        'on-secondary-container': '#304B00',
+        'tertiary': '#FFB873',
+        'on-tertiary': '#4B2800',
+        'background': '#0B0E14',
+        'on-background': '#E1E2EB',
+        'surface': '#101319',
+        'surface-container-lowest': '#0B0E14',
+        'surface-container-low': '#191C22',
+        'surface-container': '#1D2026',
+        'surface-container-high': '#272A31',
+        'surface-container-highest': '#32353C',
+        'on-surface': '#E1E2EB',
+        'on-surface-variant': '#BCC9CD',
+        'outline': '#869397',
+        'outline-variant': '#3D494C',
+        'success': '#45DFA4',
+        'on-success': '#003825',
+        'success-container': '#005137',
+        'on-success-container': '#68FCBF',
+        'warning': '#F9BD22',
+        'on-warning': '#402D00',
+        'warning-container': '#5C4300',
+        'on-warning-container': '#FFDF9F',
+        'error': '#FFB3B0',
+        'on-error': '#670211',
+        'error-container': '#881D24',
+        'on-error-container': '#FFDAD8',
+        'lime-send': '#98DA27',
+        'on-lime-send': '#213600',
+        'cyan-accent': '#00DAF3',
+        'on-cyan-accent': '#00363D',
+        'cyan-accent-container': '#004F58',
+        'on-cyan-accent-container': '#9CF0FF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Mona Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '15px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'cursor-blink': '900ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'cursor-blink': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'cursor-blink': 'steps(2, start)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 16px;
+      vertical-align: text-bottom;
+      margin-left: 2px;
+      animation: cursorBlink 900ms steps(2, start) infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .typing-cursor { animation: none; opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-cyan-accent-container selection:text-on-cyan-accent-container">
+
+  <div class="min-h-[1024px] lg:min-h-0 lg:fixed lg:inset-0 lg:overflow-hidden w-full grid grid-cols-1 lg:grid-cols-[1fr_340px] lg:grid-rows-[minmax(0,1fr)] bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- COLUNA PRINCIPAL: CHAT -->
+    <div class="min-h-[1024px] lg:min-h-0 lg:overflow-hidden flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Cabeçalho minimalista -->
+      <header class="shrink-0 z-20 flex items-center justify-between gap-gutter-md px-page-margin py-gutter-md bg-surface border-b border-outline-variant">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded-full bg-cyan-accent-container border border-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">candlestick_chart</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <h1 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">InvestIA</h1>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-primary border border-outline-variant font-mono text-label-sm" data-design-text-token="label-sm">RAG Financeiro</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Consultor de investimentos fundamentado em fontes BCB, CVM e Tesouro</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="replay-stream-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container text-primary border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay</span>
+            <span data-design-text-token="label-lg">Simular streaming</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Fluxo de mensagens com scroll independente -->
+      <main id="chat-stream" class="flex-1 min-h-0 lg:overflow-y-auto w-full">
+        <div class="max-w-3xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+
+        <!-- MENSAGEM 1: USUÁRIO (Direita) -->
+        <div class="flex justify-end">
+          <div class="max-w-xl px-gutter-lg py-gutter-md rounded-lg rounded-br-sm bg-surface-container-high border border-outline-variant text-on-surface">
+            <p class="font-body text-body-lg text-pretty" data-design-text-token="body-lg">
+              Tenho R$ 50.000 para investir com horizonte de 5 anos e perfil moderado. Como dividir entre Tesouro Selic e Tesouro IPCA+ 2035 considerando a taxa atual?
+            </p>
+            <div class="mt-gutter-xs flex justify-end">
+              <span class="font-mono text-label-sm text-outline tabular-nums" data-design-text-token="label-sm">11:34</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MENSAGEM 1: ASSISTENTE (Esquerda com Avatar + Citações clicáveis) -->
+        <div class="flex items-start gap-gutter-md">
+          <div class="w-9 h-9 rounded-full bg-cyan-accent-container border border-primary flex items-center justify-center shrink-0 mt-gutter-xs" aria-label="Avatar do Assistente InvestIA">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">smart_toy</span>
+          </div>
+          <div class="flex-1 flex flex-col gap-gutter-sm min-w-0">
+            <div class="px-gutter-lg py-gutter-md rounded-lg rounded-bl-sm bg-surface-container border border-outline-variant text-on-surface">
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+                <span class="font-title text-title-sm text-primary" data-design-text-token="title-sm">Consultor InvestIA</span>
+                <span class="font-mono text-label-sm text-outline tabular-nums" data-design-text-token="label-sm">11:34 • 4 fontes</span>
+              </div>
+              <div class="flex flex-col gap-gutter-md font-body text-body-lg text-pretty text-on-surface">
+                <p data-design-text-token="body-lg">
+                  Com a taxa Selic em <span class="font-mono text-primary tabular-nums">12,25% a.a.</span> e o cenário de inflação projetado acima da meta pelo Copom, uma alocação equilibrada para horizonte de 5 anos combina liquidez imediata com proteção real do poder de compra.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">40% • R$ 20.000,00</span>
+                    <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Tesouro Selic 2029</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Reserva de liquidez com baixa volatilidade diária e remuneração pós-fixada.</span>
+                  </div>
+                  <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">60% • R$ 30.000,00</span>
+                    <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Tesouro IPCA+ 2035</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Taxa real de <span class="tabular-nums">IPCA + 6,84% a.a.</span> para ganho acima da inflação no médio prazo.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Citações clicáveis abaixo da resposta -->
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Citações da resposta">
+              <span class="font-mono text-label-sm text-outline" data-design-text-token="label-sm">Fontes:</span>
+              <button type="button" data-citation-id="copom-268" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="citation-trigger inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-surface-container text-primary border border-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
+                <span class="citation-icon material-symbols-outlined text-body-md text-primary" aria-hidden="true">description</span>
+                <span data-design-text-token="label-md">[1] Ata do Copom — 268ª Reunião</span>
+              </button>
+              <button type="button" data-citation-id="tesouro-taxas" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="citation-trigger inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-surface-container text-primary border border-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
+                <span class="citation-icon material-symbols-outlined text-body-md text-primary" aria-hidden="true">account_balance</span>
+                <span data-design-text-token="label-md">[2] Preços e Taxas — Tesouro Direto</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MENSAGEM 2: USUÁRIO (Direita) -->
+        <div class="flex justify-end">
+          <div class="max-w-xl px-gutter-lg py-gutter-md rounded-lg rounded-br-sm bg-surface-container-high border border-outline-variant text-on-surface">
+            <p class="font-body text-body-lg text-pretty" data-design-text-token="body-lg">
+              E qual o impacto da marcação a mercado se eu precisar resgatar o Tesouro IPCA+ 2035 antes do vencimento?
+            </p>
+            <div class="mt-gutter-xs flex justify-end">
+              <span class="font-mono text-label-sm text-outline tabular-nums" data-design-text-token="label-sm">11:38</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MENSAGEM 2: ASSISTENTE (Esquerda com Avatar + Banner de Fallback Web + Streaming) -->
+        <div id="streaming-turn" class="flex items-start gap-gutter-md">
+          <div class="w-9 h-9 rounded-full bg-cyan-accent-container border border-primary flex items-center justify-center shrink-0 mt-gutter-xs" aria-label="Avatar do Assistente InvestIA">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">smart_toy</span>
+          </div>
+          <div class="flex-1 flex flex-col gap-gutter-sm min-w-0">
+            <!-- Banner de fallback para busca web na paleta ciano -->
+            <div id="web-fallback-banner" role="status" class="px-gutter-md py-gutter-sm rounded-md bg-cyan-accent-container border border-primary text-on-cyan-accent-container flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">travel_explore</span>
+              <p class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">
+                <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Fallback para busca web:</span>
+                contexto local insuficiente para marcação a mercado atualizada — complementando com fontes públicas em tempo real.
+              </p>
+            </div>
+
+            <div class="px-gutter-lg py-gutter-md rounded-lg rounded-bl-sm bg-surface-container border border-outline-variant text-on-surface">
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+                <span class="font-title text-title-sm text-primary" data-design-text-token="title-sm">Consultor InvestIA</span>
+                <span id="typing-badge" class="inline-flex items-center gap-gutter-xs font-mono text-label-sm text-primary" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">graphic_eq</span>
+                  <span>Digitando...</span>
+                </span>
+              </div>
+              <p class="font-body text-body-lg text-pretty text-on-surface leading-relaxed">
+                <span id="stream-output" data-design-text-token="body-lg"></span><span id="stream-cursor" class="typing-cursor bg-cyan-accent rounded-sm" aria-hidden="true"></span>
+              </p>
+            </div>
+
+            <!-- Citação que aparece após concluir o streaming (ou clicável) -->
+            <div id="stream-citations" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Citações da resposta em streaming">
+              <span class="font-mono text-label-sm text-outline" data-design-text-token="label-sm">Fontes:</span>
+              <button type="button" data-citation-id="tesouro-marcacao" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="citation-trigger inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-surface-container text-primary border border-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
+                <span class="citation-icon material-symbols-outlined text-body-md text-primary" aria-hidden="true">article</span>
+                <span data-design-text-token="label-md">[3] Metodologia de Marcação a Mercado — STN</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        </div>
+      </main>
+
+      <!-- Compositor de mensagem compacto fixo na base (ÚNICO botão verde-limão) -->
+      <footer class="shrink-0 z-20 bg-surface border-t border-outline-variant px-page-margin py-gutter-sm">
+        <form id="chat-form" class="max-w-3xl mx-auto flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm p-gutter-xs rounded-md bg-surface-container-low border border-outline-variant focus-within:border-primary">
+            <label for="chat-input" class="sr-only">Digite sua dúvida sobre investimentos</label>
+            <textarea id="chat-input" rows="1" placeholder="Pergunte sobre alocação, Tesouro Direto, FIIs ou cenários do Copom..." class="flex-1 bg-transparent border-0 text-on-surface placeholder:text-outline font-body text-body-md px-gutter-sm py-gutter-xs resize-none focus:ring-0 focus:outline-none"></textarea>
+            <button id="send-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-lime-send text-on-lime-send font-label text-label-lg shrink-0 transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
+              <span data-design-text-token="label-lg">Enviar</span>
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_upward</span>
+            </button>
+          </div>
+          <div role="note" class="px-gutter-sm py-gutter-xs rounded bg-error-container border border-error text-on-error-container flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-body-md text-error shrink-0" aria-hidden="true">info</span>
+            <p class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">
+              <span class="font-label text-label-md text-error" data-design-text-token="label-md">Conteúdo informativo:</span>
+              análises educativas; não constituem recomendação de compra ou venda de ativos.
+            </p>
+          </div>
+        </form>
+      </footer>
+
+    </div>
+
+    <!-- PAINEL LATERAL: PIPELINE DE RACIOCÍNIO EM 4 ETAPAS (scroll independente no desktop) -->
+    <aside class="min-h-[1024px] lg:min-h-0 lg:overflow-y-auto bg-surface-container-low border-t lg:border-t-0 lg:border-l border-outline-variant p-gutter-xl flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Cabeçalho do Pipeline -->
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Pipeline de Raciocínio</h2>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-cyan-accent-container text-on-cyan-accent-container font-mono text-label-sm" data-design-text-token="label-sm">4 etapas</span>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          Acompanhamento em tempo real da recuperação e validação documental.
+        </p>
+      </div>
+
+      <!-- 4 Etapas: Retrieve, Grade, Search, Answer -->
+      <ol id="pipeline-list" class="flex flex-col gap-gutter-md" aria-label="Etapas do pipeline de raciocínio">
+
+        <!-- Etapa 1: Retrieve (Concluído) -->
+        <li data-stage="retrieve" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="pipeline-card p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="stage-icon material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+              <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">1. Retrieve</span>
+            </div>
+            <span class="stage-badge px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-mono text-label-sm" data-design-text-token="label-sm">Concluído</span>
+          </div>
+          <p class="stage-desc font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            8 documentos recuperados da base vetorial BCB e Tesouro Nacional.
+          </p>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <span class="font-mono text-label-sm text-outline" data-design-text-token="label-sm">Latência</span>
+            <span class="stage-time font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">142 ms</span>
+          </div>
+        </li>
+
+        <!-- Etapa 2: Grade (Concluído) -->
+        <li data-stage="grade" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="pipeline-card p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="stage-icon material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+              <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">2. Grade</span>
+            </div>
+            <span class="stage-badge px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-mono text-label-sm" data-design-text-token="label-sm">Concluído</span>
+          </div>
+          <p class="stage-desc font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Relevância validada: 6 de 8 trechos aprovados (score ≥ 0,84).
+          </p>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <span class="font-mono text-label-sm text-outline" data-design-text-token="label-sm">Latência</span>
+            <span class="stage-time font-mono text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">218 ms</span>
+          </div>
+        </li>
+
+        <!-- Etapa 3: Search (Em execução / Concluído) -->
+        <li data-stage="search" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="pipeline-card p-gutter-lg rounded-md bg-surface-container border border-primary flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="stage-icon material-symbols-outlined text-title-md text-primary" aria-hidden="true">sync</span>
+              <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">3. Search</span>
+            </div>
+            <span class="stage-badge px-gutter-sm py-gutter-xs rounded-full bg-cyan-accent-container text-on-cyan-accent-container font-mono text-label-sm" data-design-text-token="label-sm">Em execução</span>
+          </div>
+          <p class="stage-desc font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Consultando curva de juros DI futuro e taxas indicativas do dia.
+          </p>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <span class="font-mono text-label-sm text-outline" data-design-text-token="label-sm">Latência</span>
+            <span class="stage-time font-mono text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">310 ms...</span>
+          </div>
+        </li>
+
+        <!-- Etapa 4: Answer (Pendente -> Em execução -> Concluído) -->
+        <li data-stage="answer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="pipeline-card p-gutter-lg rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="stage-icon material-symbols-outlined text-title-md text-outline" aria-hidden="true">schedule</span>
+              <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">4. Answer</span>
+            </div>
+            <span class="stage-badge px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-mono text-label-sm" data-design-text-token="label-sm">Pendente</span>
+          </div>
+          <p class="stage-desc font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Aguardando consolidação da busca para síntese com citações.
+          </p>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <span class="font-mono text-label-sm text-outline" data-design-text-token="label-sm">Latência</span>
+            <span class="stage-time font-mono text-label-sm text-outline tabular-nums" data-design-text-token="label-sm">—</span>
+          </div>
+        </li>
+
+      </ol>
+
+      <!-- Painel de Citação (aberto ao clicar em qualquer citação) -->
+      <section id="citation-panel" hidden aria-live="polite" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-lg rounded-md bg-surface-container border border-primary flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-sm text-primary" data-design-text-token="label-sm">DOCUMENTO CITADO</span>
+            <h3 id="citation-title" class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Ata do Copom — 268ª Reunião</h3>
+          </div>
+          <button id="close-citation-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Fechar painel de citação" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant transition-colors duration-state-change ease-state-change hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+            <span class="material-symbols-outlined text-title-sm">close</span>
+          </button>
+        </header>
+
+        <div class="flex flex-col gap-gutter-sm p-gutter-md rounded bg-surface-container-low border border-outline-variant">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-outline" data-design-text-token="label-md">Data-base</span>
+            <span id="citation-date" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">19/12/2026</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-outline" data-design-text-token="label-md">Origem</span>
+            <span id="citation-origin" class="font-body text-body-sm text-on-surface text-right" data-design-text-token="body-sm">Banco Central do Brasil (BCB)</span>
+          </div>
+        </div>
+
+        <p id="citation-excerpt" class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          &#34;O Comitê avalia que a conjuntura econômica demanda cautela adicional e acompanhamento próximo dos vetores inflacionários no horizonte relevante.&#34;
+        </p>
+
+        <footer class="pt-gutter-xs">
+          <a id="citation-link" href="https://www.bcb.gov.br/publicacoes/atascopom" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-cyan-accent-container text-on-cyan-accent-container border border-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent">
+            <span data-design-text-token="label-lg">Abrir documento original</span>
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">open_in_new</span>
+          </a>
+        </footer>
+      </section>
+
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      const CITATIONS = {
+        "copom-268": {
+          title: "Ata do Copom — 268ª Reunião",
+          date: "19/12/2026",
+          origin: "Banco Central do Brasil (BCB)",
+          excerpt: "\"O Comitê decidiu elevar a taxa básica de juros para 12,25% a.a., mantendo foco na convergência da inflação para a meta no horizonte relevante.\"",
+          url: "https://www.bcb.gov.br/publicacoes/atascopom"
+        },
+        "tesouro-taxas": {
+          title: "Preços e Taxas — Tesouro Direto",
+          date: "28/12/2026",
+          origin: "Secretaria do Tesouro Nacional (STN)",
+          excerpt: "\"Tesouro IPCA+ 2035 negociado a IPCA + 6,84% ao ano com preço unitário de R$ 2.184,30 e liquidez diária pelo Tesouro Direto.\"",
+          url: "https://www.tesourodireto.com.br/titulos/precos-e-taxas.htm"
+        },
+        "tesouro-marcacao": {
+          title: "Metodologia de Marcação a Mercado — STN",
+          date: "12/11/2026",
+          origin: "Secretaria do Tesouro Nacional (STN)",
+          excerpt: "\"Títulos prefixados e indexados ao IPCA têm seu preço unitário recalculado diariamente pela taxa de mercado vigente; resgates antecipados podem gerar ágio ou deságio.\"",
+          url: "https://www.tesourodireto.com.br/conheca/regras.htm"
+        }
+      };
+
+      const STREAM_TEXT = "No Tesouro IPCA+ 2035, o resgate antes do vencimento ocorre pelo preço de mercado do dia (marcação a mercado). Se os juros reais subirem acima da taxa contratada de 6,84% a.a., o preço do título cai temporariamente; se os juros caírem, há ganho de capital antecipado. Por isso, manter 40% em Tesouro Selic protege você de precisar vender o IPCA+ em um momento desfavorável.";
+      const TOKENS = STREAM_TEXT.split(" ");
+
+      const streamOutput = document.getElementById("stream-output");
+      const streamCursor = document.getElementById("stream-cursor");
+      const typingBadge = document.getElementById("typing-badge");
+      const replayBtn = document.getElementById("replay-stream-btn");
+      const chatForm = document.getElementById("chat-form");
+      const chatInput = document.getElementById("chat-input");
+
+      const citationPanel = document.getElementById("citation-panel");
+      const citationTitle = document.getElementById("citation-title");
+      const citationDate = document.getElementById("citation-date");
+      const citationOrigin = document.getElementById("citation-origin");
+      const citationExcerpt = document.getElementById("citation-excerpt");
+      const citationLink = document.getElementById("citation-link");
+      const closeCitationBtn = document.getElementById("close-citation-btn");
+      const webFallbackBanner = document.getElementById("web-fallback-banner");
+
+      let streamTimer = null;
+      let stageTimers = [];
+      let activeCitationId = null;
+
+      function setStageState(stageName, state, descText, timeText) {
+        const card = document.querySelector('[data-stage="' + stageName + '"]');
+        if (!card) return;
+        const icon = card.querySelector(".stage-icon");
+        const badge = card.querySelector(".stage-badge");
+        const desc = card.querySelector(".stage-desc");
+        const time = card.querySelector(".stage-time");
+
+        card.classList.remove("border-primary", "border-outline-variant");
+        icon.classList.remove("text-success", "text-primary", "text-outline");
+        badge.classList.remove(
+          "bg-success-container", "text-on-success-container",
+          "bg-cyan-accent-container", "text-on-cyan-accent-container",
+          "bg-surface-container-high", "text-on-surface-variant"
+        );
+        time.classList.remove("text-primary", "text-on-surface-variant", "text-outline");
+
+        if (state === "completed") {
+          card.classList.add("border-outline-variant");
+          icon.textContent = "check_circle";
+          icon.classList.add("text-success");
+          badge.textContent = "Concluído";
+          badge.classList.add("bg-success-container", "text-on-success-container");
+          time.classList.add("text-on-surface-variant");
+        } else if (state === "running") {
+          card.classList.add("border-primary");
+          icon.textContent = "sync";
+          icon.classList.add("text-primary");
+          badge.textContent = "Em execução";
+          badge.classList.add("bg-cyan-accent-container", "text-on-cyan-accent-container");
+          time.classList.add("text-primary");
+        } else {
+          card.classList.add("border-outline-variant");
+          icon.textContent = "schedule";
+          icon.classList.add("text-outline");
+          badge.textContent = "Pendente";
+          badge.classList.add("bg-surface-container-high", "text-on-surface-variant");
+          time.classList.add("text-outline");
+        }
+
+        if (descText) desc.textContent = descText;
+        if (timeText) time.textContent = timeText;
+      }
+
+      function clearTimers() {
+        if (streamTimer) clearInterval(streamTimer);
+        stageTimers.forEach(clearTimeout);
+        stageTimers = [];
+      }
+
+      function startStreaming(startIndex) {
+        clearTimers();
+        let idx = startIndex || 0;
+        streamOutput.textContent = idx > 0 ? TOKENS.slice(0, idx).join(" ") + " " : "";
+        streamCursor.hidden = false;
+        typingBadge.hidden = false;
+
+        if (idx === 0) {
+          if (webFallbackBanner) webFallbackBanner.hidden = true;
+          setStageState("retrieve", "running", "Buscando trechos na base vetorial BCB/CVM...", "...");
+          setStageState("grade", "pending", "Aguardando documentos recuperados.", "—");
+          setStageState("search", "pending", "Aguardando validação de relevância.", "—");
+          setStageState("answer", "pending", "Aguardando contexto consolidado.", "—");
+
+          stageTimers.push(setTimeout(function () {
+            setStageState("retrieve", "completed", "8 documentos recuperados da base vetorial BCB e Tesouro Nacional.", "142 ms");
+            setStageState("grade", "running", "Avaliando aderência regulatória dos trechos...", "...");
+          }, 450));
+
+          stageTimers.push(setTimeout(function () {
+            setStageState("grade", "completed", "Contexto local insuficiente (score < 0,70) — ativando fallback web.", "218 ms");
+            setStageState("search", "running", "Consultando curva de juros DI futuro e taxas indicativas do dia.", "...");
+            if (webFallbackBanner) webFallbackBanner.hidden = false;
+          }, 950));
+
+          stageTimers.push(setTimeout(function () {
+            setStageState("search", "completed", "Curva DI e taxa IPCA+ 2035 atualizadas.", "310 ms");
+            setStageState("answer", "running", "Sintetizando resposta token a token com citações...", "streaming");
+            runTokens(0);
+          }, 1500));
+        } else {
+          if (webFallbackBanner) webFallbackBanner.hidden = false;
+          stageTimers.push(setTimeout(function () {
+            setStageState("search", "completed", "Curva DI e taxa IPCA+ 2035 atualizadas.", "310 ms");
+            setStageState("answer", "running", "Sintetizando resposta token a token com citações...", "streaming");
+          }, 900));
+          runTokens(idx);
+        }
+      }
+
+      function runTokens(startIdx) {
+        let i = startIdx;
+        streamTimer = setInterval(function () {
+          if (i >= TOKENS.length) {
+            clearInterval(streamTimer);
+            streamTimer = null;
+            streamCursor.hidden = true;
+            typingBadge.hidden = true;
+            setStageState("answer", "completed", "Resposta concluída com 3 fontes verificadas.", "1,48 s");
+            return;
+          }
+          streamOutput.textContent += (i === 0 ? "" : " ") + TOKENS[i];
+          i += 1;
+        }, 65);
+      }
+
+      function syncCitationPills(selectedId) {
+        document.querySelectorAll(".citation-trigger").forEach(function (btn) {
+          const isOpen = btn.getAttribute("data-citation-id") === selectedId;
+          const icon = btn.querySelector(".citation-icon");
+          btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          if (isOpen) {
+            btn.classList.remove("bg-surface-container", "text-primary", "hover:bg-surface-container-high");
+            btn.classList.add("bg-primary", "text-on-primary", "hover:bg-cyan-accent");
+            if (icon) {
+              icon.classList.remove("text-primary");
+              icon.classList.add("text-on-primary");
+            }
+          } else {
+            btn.classList.remove("bg-primary", "text-on-primary", "hover:bg-cyan-accent");
+            btn.classList.add("bg-surface-container", "text-primary", "hover:bg-surface-container-high");
+            if (icon) {
+              icon.classList.remove("text-on-primary");
+              icon.classList.add("text-primary");
+            }
+          }
+        });
+      }
+
+      function closeCitation() {
+        activeCitationId = null;
+        citationPanel.hidden = true;
+        syncCitationPills(null);
+      }
+
+      function openCitation(id) {
+        if (activeCitationId === id && !citationPanel.hidden) {
+          closeCitation();
+          return;
+        }
+        const data = CITATIONS[id];
+        if (!data) return;
+        activeCitationId = id;
+        citationTitle.textContent = data.title;
+        citationDate.textContent = data.date;
+        citationOrigin.textContent = data.origin;
+        citationExcerpt.textContent = data.excerpt;
+        citationLink.href = data.url;
+        citationPanel.hidden = false;
+        syncCitationPills(id);
+      }
+
+      document.querySelectorAll(".citation-trigger").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openCitation(btn.getAttribute("data-citation-id"));
+        });
+      });
+
+      closeCitationBtn.addEventListener("click", closeCitation);
+
+      replayBtn.addEventListener("click", function () {
+        startStreaming(0);
+      });
+
+      chatForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const val = chatInput.value.trim();
+        if (!val) {
+          startStreaming(0);
+          return;
+        }
+        chatInput.value = "";
+        startStreaming(0);
+      });
+
+      chatInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          chatForm.dispatchEvent(new Event("submit"));
+        }
+      });
+
+      // Inicia já mostrando texto parcial em streaming com cursor piscando e etapas visíveis
+      startStreaming(Math.floor(TOKENS.length * 0.58));
+    })();
+  </script>
+
+
+</body></html>

@@ -12,12 +12,14 @@ Desenhe a tela de um chat consultor de investimentos, ChatGPT-like. Paleta extra
 
 ```text
 A pílula de citação deve ter borda ciano parada quando fechada, e preencher em ciano quando aberta. Quando o pipeline cair no fallback de busca web, mostre um banner explicando que o contexto local foi insuficiente — na mesma paleta ciano, não em vermelho ou amarelo de alerta: fallback é um caminho normal do sistema, não um erro.
+
+Destaque melhor em vermelho o aviso de conteúdo informativo.
 ```
 
 ## Cena 6 — Criar a skill `frontend-design` (Claude Code)
 
 ```text
-Leia docs/design/prototype/ai-researcher-chat.dc.html e design-tokens-used.md. Crie uma skill em .claude/skills/frontend-design/ que traduza os tokens de cor, tipografia e forma, e os padrões de componente (bolha de mensagem, citação, painel do pipeline, disclaimer, botão de envio) em regras pro código Angular. Inclua a regra de nunca usar verde ou vermelho em dado financeiro ou estado do pipeline — só ciano é cor de estado.
+Leia a pasta sample_ui/Consultor_Investimentos.html e crie uma skill em .agents/skills/frontend-design/ que traduza os tokens de cor, tipografia e forma, e os padrões de componente (bolha de mensagem, citação, painel do pipeline, disclaimer, botão de envio) em regras pro código Angular.
 ```
 
 ## Cena 8 — Tokens globais e a casca do componente Chat (Claude Code)
