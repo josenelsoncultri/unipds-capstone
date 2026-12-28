@@ -116,7 +116,9 @@ describe('mcpHttpPlugin (Streamable HTTP stateless)', () => {
         result: { content: Array<{ type: string; text: string }>; isError?: boolean };
       };
       expect(payload.result.isError).toBeFalsy();
-      expect(payload.result.content).toEqual([{ type: 'text', text: `Resposta para: ${pergunta}` }]);
+      expect(payload.result.content).toEqual([
+        { type: 'text', text: `Resposta para: ${pergunta}` },
+      ]);
     }
 
     expect(getGraph).toHaveBeenCalledTimes(2);

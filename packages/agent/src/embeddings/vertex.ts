@@ -60,7 +60,9 @@ export function createVertexEmbeddings(options: VertexEmbeddingsOptions = {}): E
       }
 
       const host =
-        location === 'global' ? 'aiplatform.googleapis.com' : `${location}-aiplatform.googleapis.com`;
+        location === 'global'
+          ? 'aiplatform.googleapis.com'
+          : `${location}-aiplatform.googleapis.com`;
       const url = `https://${host}/v1/projects/${projectId}/locations/${location}/publishers/google/models/${model}:predict`;
 
       const response = await fetch(url, {
