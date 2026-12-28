@@ -1,0 +1,61 @@
+<div class="chat-shell">
+  <header class="chat-header">
+    <div class="wordmark">
+      <div class="wordmark-avatar" aria-hidden="true">
+        <span class="material-symbols-outlined wordmark-icon">candlestick_chart</span>
+      </div>
+      <div class="wordmark-text">
+        <div class="wordmark-title-row">
+          <h1 class="wordmark-title">InvestIA</h1>
+          <span class="wordmark-badge">RAG Financeiro</span>
+        </div>
+        <p class="wordmark-subtitle">
+          Consultor de investimentos fundamentado em fontes BCB, CVM e Tesouro
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="chat-messages" aria-label="Mensagens da conversa">
+    <div class="chat-messages-inner">
+      <section class="empty-state" aria-label="Conversa vazia">
+        <div class="empty-state-icon" aria-hidden="true">
+          <span class="material-symbols-outlined">forum</span>
+        </div>
+        <h2 class="empty-state-title">Comece uma consulta</h2>
+        <p class="empty-state-description">
+          Faça uma pergunta sobre alocação, Tesouro Direto, FIIs ou cenários do Copom para iniciar
+          uma análise fundamentada.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="chat-footer">
+    <form class="chat-composer-form">
+      <div class="composer-box">
+        <label for="chat-input" class="sr-only">Digite sua dúvida sobre investimentos</label>
+        <textarea
+          id="chat-input"
+          class="composer-input"
+          rows="1"
+          placeholder="Pergunte sobre alocação, Tesouro Direto, FIIs ou cenários do Copom..."
+        ></textarea>
+        <button type="submit" class="send-button">
+          <span>Enviar</span>
+          <span class="material-symbols-outlined send-button-icon" aria-hidden="true">
+            arrow_upward
+          </span>
+        </button>
+      </div>
+
+      <div class="disclaimer" role="note">
+        <span class="material-symbols-outlined disclaimer-icon" aria-hidden="true">info</span>
+        <p class="disclaimer-text">
+          <span class="disclaimer-prefix">Conteúdo informativo:</span>
+          análises educativas; não constituem recomendação de compra ou venda de ativos.
+        </p>
+      </div>
+    </form>
+  </footer>
+</div>

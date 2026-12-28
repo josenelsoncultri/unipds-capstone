@@ -1,1 +1,195 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  /* Marca e acentos */
+  --color-primary: #4cd7f6;
+  --color-on-primary: #003640;
+  --color-primary-container: #06b6d4;
+  --color-on-primary-container: #00424f;
+  --color-secondary: #9ddf2e;
+  --color-on-secondary: #213600;
+  --color-secondary-container: #83c300;
+  --color-on-secondary-container: #304b00;
+  --color-tertiary: #ffb873;
+  --color-on-tertiary: #4b2800;
+
+  /* Acento ciano (fallback web, badges ativos, foco) */
+  --color-cyan-accent: #00daf3;
+  --color-on-cyan-accent: #00363d;
+  --color-cyan-accent-container: #004f58;
+  --color-on-cyan-accent-container: #9cf0ff;
+
+  /* Exclusivo do botão de envio */
+  --color-lime-send: #98da27;
+  --color-on-lime-send: #213600;
+
+  /* Superfícies (hierarquia dark) */
+  --color-background: #0b0e14;
+  --color-on-background: #e1e2eb;
+  --color-surface: #101319;
+  --color-surface-container-lowest: #0b0e14;
+  --color-surface-container-low: #191c22;
+  --color-surface-container: #1d2026;
+  --color-surface-container-high: #272a31;
+  --color-surface-container-highest: #32353c;
+  --color-on-surface: #e1e2eb;
+  --color-on-surface-variant: #bcc9cd;
+  --color-outline: #869397;
+  --color-outline-variant: #3d494c;
+
+  /* Estados semânticos */
+  --color-success: #45dfa4;
+  --color-on-success: #003825;
+  --color-success-container: #005137;
+  --color-on-success-container: #68fcbf;
+  --color-warning: #f9bd22;
+  --color-on-warning: #402d00;
+  --color-warning-container: #5c4300;
+  --color-on-warning-container: #ffdf9f;
+  --color-error: #ffb3b0;
+  --color-on-error: #670211;
+  --color-error-container: #881d24;
+  --color-on-error-container: #ffdad8;
+
+  /* Famílias tipográficas */
+  --font-headline: 'Mona Sans', sans-serif;
+  --font-title: 'Mona Sans', sans-serif;
+  --font-body: 'Commissioner', sans-serif;
+  --font-label: 'Commissioner', sans-serif;
+  --font-mono: 'Reddit Mono', monospace;
+
+  /* Escala tipográfica */
+  --text-headline-lg: 28px;
+  --leading-headline-lg: 34px;
+  --tracking-headline-lg: -0.4px;
+  --weight-headline-lg: 700;
+
+  --text-headline-md: 20px;
+  --leading-headline-md: 26px;
+  --tracking-headline-md: -0.2px;
+  --weight-headline-md: 600;
+
+  --text-title-md: 16px;
+  --leading-title-md: 22px;
+  --tracking-title-md: 0px;
+  --weight-title-md: 600;
+
+  --text-title-sm: 14px;
+  --leading-title-sm: 20px;
+  --tracking-title-sm: 0px;
+  --weight-title-sm: 600;
+
+  --text-body-lg: 15px;
+  --leading-body-lg: 24px;
+  --tracking-body-lg: 0px;
+  --weight-body-lg: 400;
+
+  --text-body-md: 14px;
+  --leading-body-md: 22px;
+  --tracking-body-md: 0px;
+  --weight-body-md: 400;
+
+  --text-body-sm: 13px;
+  --leading-body-sm: 19px;
+  --tracking-body-sm: 0px;
+  --weight-body-sm: 400;
+
+  --text-label-lg: 13px;
+  --leading-label-lg: 18px;
+  --tracking-label-lg: 0.1px;
+  --weight-label-lg: 600;
+
+  --text-label-md: 12px;
+  --leading-label-md: 16px;
+  --tracking-label-md: 0.2px;
+  --weight-label-md: 500;
+
+  --text-label-sm: 12px;
+  --leading-label-sm: 15px;
+  --tracking-label-sm: 0.3px;
+  --weight-label-sm: 500;
+
+  --text-mono-md: 12px;
+  --leading-mono-md: 18px;
+  --tracking-mono-md: 0px;
+  --weight-mono-md: 400;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Espaçamento */
+  --space-gutter-xs: 4px;
+  --space-gutter-sm: 8px;
+  --space-gutter-md: 12px;
+  --space-gutter-lg: 16px;
+  --space-gutter-xl: 24px;
+  --space-section: 32px;
+  --space-page-margin: 24px;
+
+  /* Transições e movimento */
+  --duration-state-change: 120ms;
+  --duration-surface-enter: 220ms;
+  --duration-cursor-blink: 900ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-cursor-blink: steps(2, start);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-body);
+  font-size: var(--text-body-md);
+  line-height: var(--leading-body-md);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-cyan-accent-container);
+  color: var(--color-on-cyan-accent-container);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  box-sizing: content-box;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}
