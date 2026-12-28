@@ -1,5 +1,6 @@
 import { DestroyRef, Injectable, inject, signal } from '@angular/core';
 import { ChatService } from '../api/chat.service';
+import { GraphStore } from './graph-store';
 
 export type ChatMessageRole = 'user' | 'assistant';
 export type ChatMessageStatus = 'pending' | 'streaming' | 'done' | 'error';
@@ -25,6 +26,7 @@ export function tokenize(text: string): string[] {
 @Injectable({ providedIn: 'root' })
 export class ChatStore {
   private readonly chatService = inject(ChatService);
+  private readonly graphStore = inject(GraphStore);
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly _messages = signal<ChatMessage[]>([]);
@@ -66,6 +68,7 @@ export class ChatStore {
 
     this._messages.update((current) => [...current, userMessage, assistantPlaceholder]);
     this._sending.set(true);
+    this.graphStore.start();
 
     const controller = new AbortController();
     this.abortController = controller;
@@ -77,6 +80,8 @@ export class ChatStore {
         if (controller.signal.aborted) {
           return;
         }
+
+        this.graphStore.recordEvent(event);
 
         if (event.node === 'answer') {
           receivedAnswer = true;

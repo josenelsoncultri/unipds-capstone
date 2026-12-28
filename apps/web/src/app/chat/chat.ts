@@ -1,10 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { GraphPanelComponent } from '../graph/graph-panel/graph-panel';
 import { ChatStore } from '../state/chat-store';
 import { parseAnswer, type ParsedAnswer } from '../state/citation';
 
 @Component({
   selector: 'app-chat',
-  imports: [],
+  imports: [GraphPanelComponent],
   templateUrl: './chat.html',
   styleUrl: './chat.scss',
 })
