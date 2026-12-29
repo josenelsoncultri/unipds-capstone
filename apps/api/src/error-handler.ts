@@ -37,6 +37,15 @@ export function errorHandler(
     });
   }
 
+  if ('statusCode' in error && error.statusCode === 429) {
+    return sendProblem(reply, {
+      type: 'about:blank',
+      title: 'Limite de requisições excedido',
+      status: 429,
+      detail: error.message,
+    });
+  }
+
   request.log.error(error, 'Erro não tratado');
 
   return sendProblem(reply, {

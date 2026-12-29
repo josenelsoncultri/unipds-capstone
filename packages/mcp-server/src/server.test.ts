@@ -57,9 +57,20 @@ describe('MCP server (perguntar)', () => {
       });
 
       expect(getGraph).toHaveBeenCalledTimes(1);
-      expect(invoke).toHaveBeenCalledWith({
-        question: 'Qual foi a receita líquida da PETR4 em 2025?',
-      });
+      expect(invoke).toHaveBeenCalledWith(
+        {
+          question: 'Qual foi a receita líquida da PETR4 em 2025?',
+        },
+        {
+          callbacks: expect.arrayContaining([
+            expect.objectContaining({
+              handleChatModelStart: expect.any(Function),
+              handleLLMEnd: expect.any(Function),
+              handleLLMError: expect.any(Function),
+            }),
+          ]),
+        },
+      );
       expect(result.isError).toBeFalsy();
       expect(result.content).toEqual([
         {

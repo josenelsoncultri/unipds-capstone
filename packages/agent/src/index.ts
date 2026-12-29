@@ -1,4 +1,5 @@
 export * from './answer/format-resposta.js';
+export * from './budget.js';
 export * from './demo.js';
 export * from './db/schema.js';
 export * from './db/client.js';
@@ -9,6 +10,7 @@ export * from './nodes/answer.js';
 export * from './nodes/grade.js';
 export * from './nodes/retrieve.js';
 export * from './nodes/web-search.js';
+export * from './metrics.js';
 export * from './observability.js';
 export * from './prompts/answer.js';
 export * from './prompts/grade.js';

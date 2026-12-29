@@ -107,6 +107,16 @@ export function createLangfuseCallbackHandler(
 }
 
 /**
+ * Retorna um array de callbacks do Langfuse pronto para ser espalhado junto a outros callbacks
+ * (ex.: `callbacks: [...criarLangfuseCallbacks({ tags }), criarMetricsCallback()]`).
+ * Retorna `[]` quando as chaves do Langfuse não estão configuradas.
+ */
+export function criarLangfuseCallbacks(options: LangfuseCallbackOptions = {}): CallbackHandler[] {
+  const handler = createLangfuseCallbackHandler(options);
+  return handler ? [handler] : [];
+}
+
+/**
  * Encerra o provider ativo e limpa o estado memoizado (útil em testes).
  */
 export async function resetLangfuseState(): Promise<void> {

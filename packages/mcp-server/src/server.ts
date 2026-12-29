@@ -1,11 +1,18 @@
-import { createLangfuseCallbackHandler, type LangfuseCallbackHandler } from '@hero/agent';
+import {
+  criarLangfuseCallbacks,
+  criarMetricsCallback,
+  type LangfuseCallbackHandler,
+  type MetricsCallbackHandler,
+} from '@hero/agent';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
+
+export type GraphCallbackHandler = LangfuseCallbackHandler | MetricsCallbackHandler;
 
 export interface GraphRunnable {
   invoke(
     input: { question: string },
-    config?: { callbacks?: LangfuseCallbackHandler[] },
+    config?: { callbacks?: GraphCallbackHandler[] },
   ): Promise<{ answerText: string }>;
 }
 
@@ -53,10 +60,11 @@ export function createMcpServer(getGraph: GetGraph): McpServer {
     async ({ pergunta }) => {
       try {
         const graph = await getGraph();
-        const langfuseHandler = createLangfuseCallbackHandler({ tags: ['mcp', 'perguntar'] });
-        const result = langfuseHandler
-          ? await graph.invoke({ question: pergunta }, { callbacks: [langfuseHandler] })
-          : await graph.invoke({ question: pergunta });
+        const callbacks: GraphCallbackHandler[] = [
+          ...criarLangfuseCallbacks({ tags: ['mcp', 'perguntar'] }),
+          criarMetricsCallback(),
+        ];
+        const result = await graph.invoke({ question: pergunta }, { callbacks });
 
         return {
           content: [{ type: 'text' as const, text: result.answerText }],
