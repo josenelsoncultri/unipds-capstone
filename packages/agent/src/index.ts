@@ -9,6 +9,7 @@ export * from './nodes/answer.js';
 export * from './nodes/grade.js';
 export * from './nodes/retrieve.js';
 export * from './nodes/web-search.js';
+export * from './observability.js';
 export * from './prompts/answer.js';
 export * from './prompts/grade.js';
 export * from './runtime.js';

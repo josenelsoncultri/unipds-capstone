@@ -1,7 +1,9 @@
 #!/usr/bin/env node
-import { getDefaultGraph } from '@hero/agent';
+import { getDefaultGraph, initLangfuse } from '@hero/agent';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { createMcpServer } from './server.js';
+
+initLangfuse();
 
 // Passa a referência `getDefaultGraph` sem executá-la: o grafo real (Postgres + Vertex AI)
 // só é construído na primeira chamada à tool `perguntar`.

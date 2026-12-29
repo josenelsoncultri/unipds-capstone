@@ -1,11 +1,13 @@
-import type { FastifyPluginAsync } from 'fastify';
+import { createLangfuseCallbackHandler, type LangfuseCallbackHandler } from '@hero/agent';
 import { chatRequestSchema } from '@hero/contracts';
+import type { FastifyPluginAsync } from 'fastify';
 import { formatSseEvent, toChatEvent, toErrorEvent } from './chat-event.js';
 
 export interface GraphLike {
-  stream(input: {
-    question: string;
-  }): AsyncIterable<Record<string, unknown>> | Promise<AsyncIterable<Record<string, unknown>>>;
+  stream(
+    input: { question: string },
+    config?: { callbacks?: LangfuseCallbackHandler[] },
+  ): AsyncIterable<Record<string, unknown>> | Promise<AsyncIterable<Record<string, unknown>>>;
 }
 
 export type GetGraph = () => GraphLike | Promise<GraphLike>;
@@ -37,7 +39,10 @@ const chatRoute: FastifyPluginAsync<ChatRouteOptions> = async (app, { getGraph }
     });
 
     try {
-      const stream = await activeGraph.stream({ question: body.question });
+      const langfuseHandler = createLangfuseCallbackHandler({ tags: ['api', 'chat'] });
+      const stream = langfuseHandler
+        ? await activeGraph.stream({ question: body.question }, { callbacks: [langfuseHandler] })
+        : await activeGraph.stream({ question: body.question });
 
       for await (const chunk of stream) {
         for (const [nodeName, update] of Object.entries(chunk)) {
