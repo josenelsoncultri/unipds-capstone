@@ -122,7 +122,8 @@ function extractRealUsage(
         continue;
       }
 
-      const hasInput = typeof usage.input_tokens === 'number' && Number.isFinite(usage.input_tokens);
+      const hasInput =
+        typeof usage.input_tokens === 'number' && Number.isFinite(usage.input_tokens);
       const hasOutput =
         typeof usage.output_tokens === 'number' && Number.isFinite(usage.output_tokens);
 
@@ -161,15 +162,7 @@ export function criarMetricsCallback(options: MetricsCallbackOptions = {}): Metr
   const pendingRuns = new Map<string, PendingRunInfo>();
 
   return {
-    handleChatModelStart(
-      _llm,
-      _messages,
-      runId,
-      _parentRunId,
-      _extraParams,
-      _tags,
-      metadata,
-    ) {
+    handleChatModelStart(_llm, _messages, runId, _parentRunId, _extraParams, _tags, metadata) {
       try {
         if (!runId) {
           return;

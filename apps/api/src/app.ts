@@ -18,9 +18,7 @@ export const DEFAULT_RATE_LIMIT_WINDOW = '1 minute';
  * Calcula as opções do `@fastify/rate-limit` em tempo de execução (chamada dentro de `build()`),
  * permitindo alterar `RATE_LIMIT_MAX`/`RATE_LIMIT_WINDOW` via env var em testes ou produção.
  */
-export function getRateLimitOptions(
-  env: NodeJS.ProcessEnv = process.env,
-): RateLimitPluginOptions {
+export function getRateLimitOptions(env: NodeJS.ProcessEnv = process.env): RateLimitPluginOptions {
   const rawMax = env.RATE_LIMIT_MAX?.trim();
   const parsedMax = rawMax ? Number.parseInt(rawMax, 10) : NaN;
   const max = Number.isFinite(parsedMax) && parsedMax > 0 ? parsedMax : DEFAULT_RATE_LIMIT_MAX;
