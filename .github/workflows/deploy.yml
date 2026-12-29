@@ -78,7 +78,7 @@ jobs:
             MODEL_EMBEDDING=gemini-embedding-001
             SEARCH_PROVIDER=serper
             DEMO=false
-            LANGFUSE_BASE_URL="https://us.cloud.langfuse.com"
+            LANGFUSE_BASE_URL=https://us.cloud.langfuse.com
           secrets: |
             DATABASE_URL=database-url:latest
             SERPER_API_KEY=SERPER_API_KEY:latest
